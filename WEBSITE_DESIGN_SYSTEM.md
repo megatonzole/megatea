@@ -1,5 +1,5 @@
 # Megaton — Website Design System
-**Version:** 0.1 (draft for approval) | **Date:** 23 December 2026
+**Version:** 0.2 | **Date:** 23 December 2026
 **Applies to:** the public website, customer portal and administration dashboard.
 
 This document adapts `COMPANY_PROFILE_DESIGN_SYSTEM.md` (print) to the web. Where the two disagree on brand colour or typeface, the corporate system wins. `ALL_SYSTEMS.md` governs interaction, accessibility and icons. The implemented tokens live in one place: `src/app/globals.css`.
@@ -16,7 +16,8 @@ Each item below is marked **Approved** (stated by the owner or the corporate sys
 - Font files are self-hosted in `src/fonts/` with their licences (Universalis ADF: GPL v2 or later with font exception; Cantarell: SIL Open Font Licence). No look-alike substitutes and no faux bold.
 - Web sizes (Proposed): body 16px, supporting 14px, h1 30–36px, h2 24px, h3 20px. Sentence case headings.
 - Tabular numerals for money, quantities and dates in tables.
-- **Open point:** the headings in the mockups are drawn in a heavier, rounder face than the real Universalis ADF Std Bold. The brief names Universalis, so the site uses it and will look lighter than the mockups.
+- The headings in the mockups are drawn in a heavier, rounder face than the real Universalis ADF Std Bold. The brief names Universalis, so the site uses it and looks lighter than the mockups.
+- **Open point:** the Universalis ampersand is drawn in an old-style "Et" shape, which shows in headings such as "Borehole drilling & construction".
 
 ## 2. Colour tokens
 ### Brand (Approved)
@@ -48,7 +49,7 @@ Success uses emerald. Warning #8A4B00, error #B42318, information #175CD3, disab
 Navy on aqua-100, navy on white, white on emerald, white on navy and emerald on white all exceed 4.5:1. Lime on white fails and is not used for text.
 
 ## 3. Logo
-**Pending.** The logo appears in the mockups but no logo file has been supplied. It will not be traced or redrawn from the mockup. Until the owner supplies the original (SVG preferred, or transparent PNG), the header shows the company name as text.
+**Approved.** The owner supplied the logo (`public/megaton-logo.svg`) and favicon (`src/app/icon.svg`) on 23 December 2026. Both files are used unmodified: never recolour, redraw, crop or re-typeset them. The header shows the full logo at 36–44px height on the aqua header band. This logo replaces the different mark drawn in the mockups.
 
 ## 4. Layout and spacing
 - 4px spacing scale: 4, 8, 12, 16, 24, 32, 48.
@@ -77,3 +78,4 @@ Transitions 150–250ms, disabled under reduced-motion. WCAG 2.2 AA: keyboard ac
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-23 | First draft from the corporate design system, the brief and three approved mockups. |
+| 0.2 | 2026-12-23 | Owner approved the plan; logo and favicon supplied; phase 1 built without photographs. |

@@ -2,37 +2,44 @@
 **Last updated:** 23 December 2026
 
 ## Where things stand
-The development foundation is in place on the branch `claude/development-foundation`. No public pages are built. The architecture and plan are waiting for owner approval.
+The owner approved the plan on 23 December 2026. Phase 1, the public website, is built without photographs on the branch `claude/phase-1-public-website` and is waiting for review on its preview before it goes to `main` (production).
 
-## Done
-- Environment: GitHub main and mirror, Vercel auto-deploy, Supabase access.
-- Reference documents organised in the repository root.
-- Next.js, TypeScript and Tailwind scaffold with centralized design tokens.
-- Universalis ADF Std Bold and Cantarell self-hosted with licences.
-- Internal design reference page (fonts and colours) for approval.
-- Checks on every push: lint, typecheck, build.
+## Phase 1: built
+- Home, engineering services, five division pages, 17 service pages, about us.
+- Request a quotation and request a site assessment, stored in the `enquiries` table.
+- Header with the owner's logo, favicon, wave footer, service search, not-found page.
+- Text-led service cards and pages; no photographs.
+- Unit tests for the catalogue and form validation; lint, typecheck, tests and build on every push.
 
-## Waiting for approval
-- `SYSTEM_ARCHITECTURE.md`: structure, phases and open decisions.
-- `WEBSITE_DESIGN_SYSTEM.md`: aquatic colour values, web type sizes.
-- `UX_NAVIGATION_DOCTRINE.md`: site map and the division-to-service assignment.
-- `DATABASE_REGISTRY.md`: proposed tables.
+## Tested (23 December 2026, local production build)
+- All pages at 320, 390, 768 and 1440px: load, no sideways overflow.
+- Search, empty search result, division filtering, mobile menu, skip link.
+- Form: pre-selected service, field errors with entries kept, successful submission reaching the database. The test row was deleted afterwards.
+- Public API cannot read enquiries and rejects invalid rows.
+
+## Not tested
+- Screen readers and real phones.
+- The form on the Vercel preview itself (previews are behind Vercel login).
+
+## Before public launch
+- [ ] Owner confirms the home and about wording (taken from the business profile's suggested description, vision, mission and values, which the profile marks as proposed).
+- [ ] Owner confirms each service page, especially Smart water & energy systems (profile: "live capabilities require verification") and Equipment supply (profile: "stock, brands and warranties require verification").
+- [ ] Decide who is alerted when an enquiry arrives, and how. Today nobody is: enquiries are only visible in the Supabase dashboard.
+- [ ] Rate limiting on the request forms.
+- [ ] Privacy notice for the personal data the forms collect.
+- [ ] Remove the no-index setting.
+- [ ] Vercel plan suitable for commercial use; custom domain.
 
 ## Needed from the owner
-- [ ] Logo file (SVG or transparent PNG)
 - [ ] Licensed photographs, with source and permission, per service
-- [ ] Approved About us wording and public company description
 - [ ] Contact details beyond the telephone number: email, address, hours, WhatsApp
-- [ ] Verified projects, if the Projects page is to launch
-- [ ] Who receives enquiries, and by which channel
-- [ ] Confirmed scope for the customer portal and administration dashboard
+- [ ] Verified projects, if a Projects page is wanted
+- [ ] Confirmed scope for the customer portal and administration dashboard (phases 2–5)
 - [ ] Decision on test versus production database
-- [ ] Decision on the Vercel plan
+
+## Open design points
+- The Universalis ampersand is drawn in an old-style "Et" shape in headings.
+- Projects and Account are not in the navigation until their pages exist.
 
 ## Not started
-Public pages, request forms, database schema, sign-in, portal, administration.
-
-## Known gaps
-- The mockup headings use a heavier face than the real Universalis ADF Std Bold.
-- The mockup photographs have no recorded source or licence and are not used.
-- The reference documents name the design file two ways (`WEBSITE_DESIGN_SYSTEM.md` and `DESIGN_SYSTEM.md`); the repository uses `WEBSITE_DESIGN_SYSTEM.md`.
+Sign-in, administration, customer portal, quotations, projects, invoices, reports.

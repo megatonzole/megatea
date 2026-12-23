@@ -1,5 +1,5 @@
 # Megaton — System Architecture
-**Version:** 0.1 (proposal for approval) | **Date:** 23 December 2026
+**Version:** 0.2 (phases approved 23 December 2026) | **Date:** 23 December 2026
 
 Sections 1–3 describe what exists today. Sections 4–8 are proposed and not built.
 
@@ -9,9 +9,10 @@ Sections 1–3 describe what exists today. Sections 4–8 are proposed and not b
 | Main repository | `nicsdeep/megatea` |
 | Mirror | `megatonzole/megatea`, updated by `.github/workflows/mirror.yml` on every push |
 | Hosting | Vercel team `megatea`, project `megatea`, connected to the mirror; `main` deploys to production, other branches to previews |
-| Database | Supabase project `lpxzhmdagwhyfdvuzfbc` (eu-central-1), empty |
-| Application | Next.js scaffold with design tokens, the two required fonts and one internal reference page |
-| Checks | `.github/workflows/ci.yml`: lint, typecheck, build |
+| Database | Supabase project `lpxzhmdagwhyfdvuzfbc` (eu-central-1), one table: `enquiries` |
+| Application | Phase 1 public website: home, services, five division pages, 17 service pages, about, two request forms |
+| Checks | `.github/workflows/ci.yml`: lint, typecheck, unit tests, build |
+| Vercel environment | `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (production and preview). The publishable key is public by design; no secret key is used by the website. |
 
 ## 2. Deployment pipeline (do not change without approval)
 Push to `nicsdeep/megatea` → mirror workflow copies the branch to `megatonzole/megatea` → Vercel builds from the mirror. Never commit to the mirror directly. Deploys depend on the `MIRROR_TOKEN` secret staying valid.
@@ -44,7 +45,8 @@ Presentation, domain logic and data access stay separate. A feature folder owns 
 
 ## 5. Proposed data and content model
 - One database is the single source for services, enquiries, customers, quotations, projects and invoices.
-- The 17 services and five divisions are stored as records, seeded from `MEGATON_BUSINESS_PROFILE.md`, so the administration dashboard can manage them and the public pages read the same data. Public pages are statically generated and refreshed when a record changes.
+- In phase 1 the 17 services and five divisions live in one typed file, `src/features/services/catalogue.ts`, written from `MEGATON_BUSINESS_PROFILE.md`. It is the single source until phase 2, when service management moves them into database records that the dashboard edits and the public pages read. They are never kept in both places.
+- Request forms post to a server action that validates and inserts into `enquiries` through the public API. Visitors can insert only; nothing can be read back without staff access.
 - Photographs go in Supabase Storage with a recorded source, licence and permission; a photo without those cannot be published.
 - Proposed tables are listed in `DATABASE_REGISTRY.md`.
 
@@ -69,7 +71,8 @@ Each phase ends with a preview deployment for approval before it reaches product
 ## 8. Open decisions and risks
 1. **Test versus production data.** There is one Supabase project. Preview deployments would read and write the production database. Options: Supabase branching or a second project for previews. Needs a decision before phase 2.
 2. **Payments.** "Invoices and payments" is planned as records of payments received. Taking payments online needs an approved provider and is not included.
-3. **Notifications.** No email or SMS provider is approved yet; enquiries can be stored without one, but nobody is alerted until a channel is chosen.
+3. **Notifications.** No email or SMS provider is approved yet. Enquiries are stored, but nobody is alerted; until phase 2 they can only be read in the Supabase dashboard (Table Editor, `enquiries`).
+7. **Form abuse.** The forms have server validation and a hidden trap field for bots, but no rate limiting yet. Needed before public launch.
 4. **Hosting plan.** The Vercel team is on Hobby, which is for non-commercial use.
 5. **Search engines.** The site is set to no-index until the owner approves publication.
 6. **Projects page.** No verified projects are on record, so it cannot be populated yet.
@@ -81,3 +84,4 @@ Lint, typecheck and build run on every push. Unit tests for validation and busin
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-23 | First proposal. |
+| 0.2 | 2026-12-23 | Phases approved; phase 1 built. Service content kept in code for phase 1. |

@@ -1,5 +1,5 @@
 # Megaton — UX and Navigation Doctrine
-**Version:** 0.1 (draft for approval) | **Date:** 23 December 2026
+**Version:** 0.2 (site map approved 23 December 2026) | **Date:** 23 December 2026
 
 Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 are the baseline; this document applies them to Megaton.
 
@@ -26,7 +26,7 @@ Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 ar
 | Customer portal | `/account/...` | Depends on page |
 | Administration | `/admin/...` | Depends on page |
 
-Top navigation: Home, Services, Projects, About us, Account, Call 0708 402 367. Five items, as in the mockups. Contact details live in the footer and on the request pages, so there is no separate Contact tab.
+Top navigation as built in phase 1: Home, Services, About us, Call 0708 402 367. Projects joins when verified projects exist and Account joins when sign-in is built in phase 2; a link is never shown before its page exists. Contact details live in the footer and on the request pages, so there is no separate Contact tab.
 
 ## 3. Services structure
 Five divisions hold the 17 services. The assignment below is proposed; the business profile lists the divisions and the services but does not map every service to a division.
@@ -46,7 +46,7 @@ The Water & borehole group matches the five services shown in the division mocku
 - Equipment supply is presented as a service page with an enquiry action, not as a product list.
 
 ## 4. Request flow
-Quotation and site-assessment requests are short multi-step forms: what you need, where, your contact details, review and send. One step per screen, progress shown, Back keeps entries, validation before advancing. Starting from a service page pre-selects that service. No account is required to send a request; signing in later links earlier requests made with the same verified contact.
+Quotation and site-assessment requests share one short form of six fields (service, what you need, site location, name, phone, optional email). Six fields do not justify multiple steps, so it is a single screen. Errors appear next to the field after sending, entries are kept, and nothing is lost on failure. Starting from a service page pre-selects that service. No account is required to send a request; signing in later links earlier requests made with the same verified contact.
 
 ## 5. Back, state and links
 - Back returns to the real previous context. A service page's back link goes to its division.
@@ -65,3 +65,4 @@ One sign-in for everyone; the role decides where it lands. Customers see only th
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-23 | First draft. |
+| 0.2 | 2026-12-23 | Approved. Navigation and request form updated to match phase 1 as built. |
