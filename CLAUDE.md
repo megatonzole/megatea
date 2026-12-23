@@ -1,14 +1,17 @@
-# megatea
+# megatea — Megaton Water & Energy Solutions Ltd
 
-## Read first
-Before designing, coding, modifying or deploying anything, read `ALL_SYSTEMS.md` in the repository root. It is the mandatory design and interaction constitution for this system. Report conflicts with it instead of silently overriding it.
+Read `AGENTS.md` first. It lists the mandatory reference documents and the standing rules.
 
 ## Repositories
-- Main: `nicsdeep/megatea` (`origin`).
-- Mirror: `megatonzole/megatea`. Push only to `origin`. The workflow `.github/workflows/mirror.yml` copies every pushed branch and tag to the mirror and force-updates it to match, so never commit to the mirror directly.
+- Main: `nicsdeep/megatea` (`origin`). Push only here.
+- Mirror: `megatonzole/megatea`, updated by `.github/workflows/mirror.yml`. Never commit to it directly.
 
 ## Services
-- Hosting: Vercel team `megatea`.
-- Database and auth: Supabase project `lpxzhmdagwhyfdvuzfbc`.
+- Hosting: Vercel team `megatea`, project `megatea`, built from the mirror. `main` is production.
+- Database, authentication and storage: Supabase project `lpxzhmdagwhyfdvuzfbc`.
+
+## Commands
+- `npm run dev` — local development
+- `npm run lint`, `npm run typecheck`, `npm run build` — the checks CI runs
 
 Never commit secrets, tokens or `.env` files.

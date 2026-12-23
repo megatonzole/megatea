@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Megaton design tokens: the single source for colour, type, spacing and radius.
+ * Rules and status of each token: WEBSITE_DESIGN_SYSTEM.md.
+ * Brand tokens are approved and must not change without owner approval.
+ * Tokens marked "proposed" are derived for the website and await approval.
+ */
+@theme {
+  /* Brand (approved, COMPANY_PROFILE_DESIGN_SYSTEM.md section 3) */
+  --color-navy: #0b263b;
+  --color-emerald: #16711e;
+  --color-lime: #84cb3e;
+  --color-white: #ffffff;
+  --color-slate: #48606b;
+  --color-green-grey: #c8d8c8;
+  --color-footer-navy: #0c2537;
+
+  /* Aquatic website theme (proposed, sampled from the approved mockups) */
+  --color-aqua-50: #eaf8fc;
+  --color-aqua-100: #d5f1f9;
+  --color-aqua-200: #aee3f2;
+  --color-wave-light: #2a9cc4;
+  --color-wave-deep: #0b5c8a;
+
+  /* Semantic roles */
+  --color-background: var(--color-aqua-100);
+  --color-surface: var(--color-white);
+  --color-header: var(--color-aqua-200);
+  --color-text: var(--color-navy);
+  --color-text-muted: var(--color-slate);
+  --color-border: var(--color-green-grey);
+  --color-primary: var(--color-emerald);
+  --color-on-primary: var(--color-white);
+  --color-focus: var(--color-navy);
+
+  /* Status (proposed) */
+  --color-success: var(--color-emerald);
+  --color-warning: #8a4b00;
+  --color-error: #b42318;
+  --color-info: #175cd3;
+  --color-disabled: #8a9aa3;
+
+  /* Type */
+  --font-heading: var(--font-universalis), "Trebuchet MS", sans-serif;
+  --font-body: var(--font-cantarell), system-ui, sans-serif;
+
+  /* Radius */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

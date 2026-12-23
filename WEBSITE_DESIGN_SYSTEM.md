@@ -1,0 +1,79 @@
+# Megaton — Website Design System
+**Version:** 0.1 (draft for approval) | **Date:** 23 December 2026
+**Applies to:** the public website, customer portal and administration dashboard.
+
+This document adapts `COMPANY_PROFILE_DESIGN_SYSTEM.md` (print) to the web. Where the two disagree on brand colour or typeface, the corporate system wins. `ALL_SYSTEMS.md` governs interaction, accessibility and icons. The implemented tokens live in one place: `src/app/globals.css`.
+
+Each item below is marked **Approved** (stated by the owner or the corporate system), **Proposed** (derived here, needs approval) or **Pending** (cannot be done until the owner supplies something).
+
+## 1. Typography
+| Role | Typeface | Status |
+|---|---|---|
+| Headings, figures | Universalis ADF Std Bold | Approved |
+| Body, labels, tables | Cantarell Regular | Approved |
+| Service titles, emphasis | Cantarell Bold | Approved |
+
+- Font files are self-hosted in `src/fonts/` with their licences (Universalis ADF: GPL v2 or later with font exception; Cantarell: SIL Open Font Licence). No look-alike substitutes and no faux bold.
+- Web sizes (Proposed): body 16px, supporting 14px, h1 30–36px, h2 24px, h3 20px. Sentence case headings.
+- Tabular numerals for money, quantities and dates in tables.
+- **Open point:** the headings in the mockups are drawn in a heavier, rounder face than the real Universalis ADF Std Bold. The brief names Universalis, so the site uses it and will look lighter than the mockups.
+
+## 2. Colour tokens
+### Brand (Approved)
+| Token | HEX | Web use |
+|---|---|---|
+| `navy` | #0B263B | Text, headings, dark surfaces |
+| `emerald` | #16711E | Primary actions, active navigation, key emphasis |
+| `lime` | #84CB3E | Accent lines on navy; never small text on light backgrounds |
+| `white` | #FFFFFF | Cards and content surfaces; text on navy and emerald |
+| `slate` | #48606B | Secondary text |
+| `green-grey` | #C8D8C8 | Borders and separators |
+| `footer-navy` | #0C2537 | Footer base |
+
+### Aquatic website theme (Proposed)
+The brief asks for a "clean, subtle aquatic colour theme" and a water-wave footer but gives no values. These are sampled from the mockups and need approval.
+
+| Token | HEX | Use |
+|---|---|---|
+| `aqua-50` | #EAF8FC | Lightest tint, alternating bands |
+| `aqua-100` | #D5F1F9 | Page background |
+| `aqua-200` | #AEE3F2 | Header band |
+| `wave-light` | #2A9CC4 | Footer wave, upper layer |
+| `wave-deep` | #0B5C8A | Footer wave, lower layer |
+
+### Status (Proposed)
+Success uses emerald. Warning #8A4B00, error #B42318, information #175CD3, disabled #8A9AA3. Status is always shown with text and an icon, never colour alone.
+
+### Contrast
+Navy on aqua-100, navy on white, white on emerald, white on navy and emerald on white all exceed 4.5:1. Lime on white fails and is not used for text.
+
+## 3. Logo
+**Pending.** The logo appears in the mockups but no logo file has been supplied. It will not be traced or redrawn from the mockup. Until the owner supplies the original (SVG preferred, or transparent PNG), the header shows the company name as text.
+
+## 4. Layout and spacing
+- 4px spacing scale: 4, 8, 12, 16, 24, 32, 48.
+- Content width up to 1200px; fluid below. Tested at 320, 360, 390, 768, 1024 and 1440px.
+- Radius: 8px controls, 12px cards. Thin borders, no heavy shadows, no gradients apart from the footer wave.
+- Minimum 44×44px touch targets.
+
+## 5. Components (Proposed, from the mockups)
+- **Header:** logo, Home, Services, Projects, About us, Account, and a call button showing 0708 402 367. On small screens the links collapse into a menu; the call button stays visible.
+- **Division filter:** All services plus the five divisions, with a "Find a service" search. Each choice has its own URL.
+- **Service card:** photo, service title, one-line summary, chevron. The whole card is one link.
+- **Service page:** back link to its division, title, summary, service overview, scope of work, suitable for, one primary action "Request a quotation".
+- **Footer:** horizontal water wave across the full width, repeated on every page.
+- One primary action per screen. Secondary actions are outlined; tertiary are text links.
+
+## 6. Icons
+Lucide outline only, mapped once in a shared registry per `ALL_SYSTEMS.md` section 4. Chevrons for navigation; arrows only for real direction or transfer. No emoji as controls.
+
+## 7. Photography
+**Pending.** Authentic, properly licensed engineering photographs only. The mockup photographs are treated as layout references, not publishable assets: their source and licence are unknown. No AI-generated or stock imagery is presented as Megaton work. Where a service has no approved photo, its card and page use a typography-led layout with no image, not a stand-in picture.
+
+## 8. Motion and accessibility
+Transitions 150–250ms, disabled under reduced-motion. WCAG 2.2 AA: keyboard access, visible focus, landmarks, accessible names, zoom never disabled.
+
+## 9. Change log
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-23 | First draft from the corporate design system, the brief and three approved mockups. |
