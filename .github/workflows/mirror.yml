@@ -1,0 +1,38 @@
+name: Mirror to megatonzole/megatea
+
+# Every branch and tag pushed to nicsdeep/megatea (the main repository) is
+# copied to megatonzole/megatea. The mirror is a strict follower: it is
+# force-updated to match, so never commit to it directly.
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+
+concurrency:
+  group: mirror-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    if: github.repository == 'nicsdeep/megatea'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Push to mirror
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          if [ -z "$MIRROR_TOKEN" ]; then
+            echo "::warning::MIRROR_TOKEN secret is not set; nothing was mirrored."
+            exit 0
+          fi
+          git push --force \
+            "https://x-access-token:${MIRROR_TOKEN}@github.com/megatonzole/megatea.git" \
+            "HEAD:${GITHUB_REF}"

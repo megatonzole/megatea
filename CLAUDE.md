@@ -5,12 +5,7 @@ Before designing, coding, modifying or deploying anything, read `ALL_SYSTEMS.md`
 
 ## Repositories
 - Main: `nicsdeep/megatea` (`origin`).
-- Mirror: `megatonzole/megatea`. Every branch pushed to `origin` is pushed to the mirror as well, with the same branch name. The mirror never receives work that is not on `origin`.
-
-To push to both with one command, add the mirror as a second push URL once per clone:
-
-    git remote set-url --add --push origin https://github.com/nicsdeep/megatea
-    git remote set-url --add --push origin https://github.com/megatonzole/megatea
+- Mirror: `megatonzole/megatea`. Push only to `origin`. The workflow `.github/workflows/mirror.yml` copies every pushed branch and tag to the mirror and force-updates it to match, so never commit to the mirror directly.
 
 ## Services
 - Hosting: Vercel team `megatea`.
