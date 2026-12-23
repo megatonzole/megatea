@@ -38,7 +38,6 @@ The owner approved the plan on 23 December 2026. Phase 1, the public website, is
 - [ ] Decision on test versus production database
 
 ## Open design points
-- The Universalis ampersand is drawn in an old-style "Et" shape in headings.
 - Projects and Account are not in the navigation until their pages exist.
 
 ## Not started

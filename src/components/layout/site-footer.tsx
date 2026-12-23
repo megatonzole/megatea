@@ -30,7 +30,7 @@ export function SiteFooter() {
       <div className="bg-footer-navy text-white">
         <Container className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="font-heading text-xl font-bold">{company.name}</p>
+            <p className="text-xl font-bold">{company.name}</p>
             <p className="mt-3">
               <a href={company.phoneHref} className="inline-flex min-h-11 items-center font-bold tabular-nums underline-offset-4 hover:underline">
                 Call {company.phoneDisplay}

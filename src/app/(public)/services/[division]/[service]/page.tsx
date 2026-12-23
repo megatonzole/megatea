@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { getDivision, getService, services, servicesIn } from "@/features/services/catalogue";
 import { ServiceCard } from "@/features/services/service-card";
+import { headingText } from "@/lib/heading";
 
 type Props = PageProps<"/services/[division]/[service]">;
 
@@ -100,7 +101,7 @@ export default async function ServicePage({ params }: Props) {
 
       {related.length > 0 ? (
         <section aria-labelledby="related" className="mt-14">
-          <h2 id="related" className="text-2xl">More in {division.label.toLowerCase()}</h2>
+          <h2 id="related" className="text-2xl">More in {headingText(division.label.toLowerCase())}</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <li key={item.slug} className="min-w-0">

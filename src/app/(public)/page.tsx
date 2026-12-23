@@ -3,6 +3,7 @@ import { ForwardIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { divisions, servicesIn } from "@/features/services/catalogue";
+import { headingText } from "@/lib/heading";
 
 // Customer-facing stages of the delivery lifecycle (business profile section 8).
 const steps = [
@@ -46,7 +47,7 @@ export default function HomePage() {
                   className="flex h-full items-start justify-between gap-3 rounded-card border border-border border-t-4 border-t-lime bg-surface p-5 transition-colors duration-200 hover:border-primary hover:border-t-primary"
                 >
                   <span className="min-w-0">
-                    <span className="block font-heading text-xl font-bold">{division.title}</span>
+                    <span className="block font-heading text-xl font-bold">{headingText(division.title)}</span>
                     <span className="mt-1 block text-text-muted">{division.summary}</span>
                     <span className="mt-3 block text-sm font-bold text-primary tabular-nums">
                       {servicesIn(division.slug).length} services

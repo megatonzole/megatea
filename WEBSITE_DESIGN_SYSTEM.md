@@ -17,7 +17,7 @@ Each item below is marked **Approved** (stated by the owner or the corporate sys
 - Web sizes (Proposed): body 16px, supporting 14px, h1 30–36px, h2 24px, h3 20px. Sentence case headings.
 - Tabular numerals for money, quantities and dates in tables.
 - The headings in the mockups are drawn in a heavier, rounder face than the real Universalis ADF Std Bold. The brief names Universalis, so the site uses it and looks lighter than the mockups.
-- **Open point:** the Universalis ampersand is drawn in an old-style "Et" shape, which shows in headings such as "Borehole drilling & construction".
+- The Universalis ampersand is drawn in an old-style "Et" shape, so headings spell out "and" (owner decision, 23 December 2026). Cards, filters and the footer use Cantarell and keep "&".
 
 ## 2. Colour tokens
 ### Brand (Approved)
