@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { ForwardIcon } from "@/components/icons";
-import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
+import Link from "next/link";
 import { getContent } from "@/features/content/content";
+import { divisionIcons } from "@/features/home/content";
+import { CallToAction, OfferingStages, ProcessBand, QuotationPanel, Safeguards, SectorsGrid, sectionTitle } from "@/features/sections/sections";
+import { getDivisions, getServices } from "@/features/services/catalogue";
+import { headingText } from "@/lib/heading";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -23,24 +26,11 @@ const values = [
   "Continuous improvement",
 ];
 
-const customers = [
-  "Homeowners",
-  "Farms and livestock enterprises",
-  "Property developers and contractors",
-  "Commercial businesses",
-  "Manufacturing and industry",
-  "Schools and universities",
-  "Hospitals and clinics",
-  "Hotels and hospitality",
-  "County governments and water companies",
-  "NGOs and development agencies",
-  "Religious institutions",
-];
-
 export default async function AboutPage() {
-  const content = await getContent();
+  const [content, divisions, services] = await Promise.all([getContent(), getDivisions(), getServices()]);
 
   return (
+    <>
     <Container className="py-10">
       <PageHeading title="About us" />
 
@@ -71,22 +61,45 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="customers" className="mt-12">
-        <h2 id="customers" className="text-2xl">Who we work with</h2>
-        <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-          {customers.map((customer) => (
-            <li key={customer} className="border-b border-wave-light/40 py-2">
-              {customer}
-            </li>
-          ))}
+      <div className="mt-14">
+        <OfferingStages />
+      </div>
+
+      <section aria-labelledby="divisions" className="mt-14">
+        <h2 id="divisions" className={sectionTitle}>What we do</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {divisions.map((division) => {
+            const Icon = divisionIcons[division.slug];
+            return (
+              <li key={division.slug} className="reveal min-w-0">
+                <Link
+                  href={`/services/${division.slug}`}
+                  className="flex h-full flex-col rounded-card border border-border border-t-4 border-t-lime bg-surface p-5 transition-colors duration-200 hover:border-primary hover:border-t-primary"
+                >
+                  {Icon ? <Icon size={28} aria-hidden className="text-primary" /> : null}
+                  <span className="mt-3 block font-heading text-xl font-bold">{headingText(division.title)}</span>
+                  <span className="mt-1 block text-text-muted">{division.summary}</span>
+                  <span className="mt-3 block text-sm font-bold text-primary tabular-nums">
+                    {services.filter((s) => s.division === division.slug).length} services
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
-
-      <div className="mt-12 text-center">
-        <ButtonLink href="/request/quotation">
-          Request a quotation <ForwardIcon size={20} aria-hidden />
-        </ButtonLink>
-      </div>
     </Container>
+
+    <div className="mt-14">
+      <ProcessBand />
+    </div>
+
+    <Container className="space-y-14 py-14">
+      <SectorsGrid title="Who we work with" />
+      <Safeguards />
+      <QuotationPanel />
+      <CallToAction />
+    </Container>
+    </>
   );
 }

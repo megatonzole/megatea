@@ -79,7 +79,7 @@ Transitions 150–250ms, disabled under reduced-motion.
 **Decorative motion (owner request, 24 December 2026):** the home page uses depth and movement to engage visitors: sections rise into view on scroll, cards tilt towards the mouse, the service carousel turns cards as they pass (coverflow), the hero tiles float and the waves drift. Rules: motion is decoration only and never carries information; all content is readable with it off; everything is disabled under reduced-motion; scroll effects use CSS only and simply do not run in browsers without support; tilt applies to mouse pointers only. Styles live in `src/app/globals.css` (`.reveal`, `.coverflow`, `.tilt`, `.tile-3d`, `.wave-drift`). WCAG 2.2 AA: keyboard access, visible focus, landmarks, accessible names, zoom never disabled.
 
 ## 8a. 3D engineering models (owner brief, 24 December 2026)
-The site is selectively 3D: models appear only where they explain something. There are four (borehole, pumping system, solar power system, water treatment), shown on the home page and on the matching service pages.
+The site is selectively 3D: models appear only where they explain something. There are twelve. Every one of the 17 service pages shows the model for its system (related services share a model), each division page shows one, and the home and services pages show four in tabs (borehole, pumping, solar power, water treatment).
 
 - **Purpose first:** every model has numbered parts. Each part has a plain-text explanation in the page and, where relevant, a link to its service page. No model is decoration.
 - **Text is the source of truth:** all explanations are ordinary page text, readable and indexable with no 3D. Explanations follow the business profile; they state no prices, performance figures or completed projects.
@@ -97,3 +97,4 @@ The site is selectively 3D: models appear only where they explain something. The
 | 0.2 | 2026-12-23 | Owner approved the plan; logo and favicon supplied; phase 1 built without photographs. |
 | 0.3 | 24 December 2026 | White sticky header; decorative motion rules; content-rich home page |
 | 0.4 | 24 December 2026 | 3D engineering models; gradients and glass effects removed from the home page |
+| 0.5 | 24 December 2026 | Models on every service and division page; shared content sections on every public page |

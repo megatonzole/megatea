@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { SystemExplorer } from "@/features/models/system-explorer";
 import { getSystem, systemForService } from "@/features/models/systems";
+import { CallToAction, ProcessBand, QuotationPanel, Safeguards } from "@/features/sections/sections";
 import { getDivisions, getServices } from "@/features/services/catalogue";
 import { servicePath } from "@/features/services/paths";
 import { ServiceCard } from "@/features/services/service-card";
@@ -47,6 +48,7 @@ export default async function ServicePage({ params }: Props) {
   void _current;
 
   return (
+    <>
     <Container className="py-8">
       <Link
         href={`/services/${division.slug}`}
@@ -117,8 +119,18 @@ export default async function ServicePage({ params }: Props) {
         </section>
       ) : null}
 
+    </Container>
+
+    <div className="mt-14">
+      <ProcessBand title="How this service is delivered" />
+    </div>
+
+    <Container className="space-y-14 py-14">
+      <Safeguards />
+      <QuotationPanel service={service.slug} />
+
       {related.length > 0 ? (
-        <section aria-labelledby="related" className="mt-14">
+        <section aria-labelledby="related">
           <h2 id="related" className="text-2xl">More in {headingText(division.label.toLowerCase())}</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
@@ -129,6 +141,9 @@ export default async function ServicePage({ params }: Props) {
           </ul>
         </section>
       ) : null}
+
+      <CallToAction service={service.slug} />
     </Container>
+    </>
   );
 }

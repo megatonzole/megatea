@@ -4,7 +4,6 @@ import {
   ForwardIcon,
   MissionIcon,
   PhoneIcon,
-  QuotationIcon,
   VisionIcon,
 } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
@@ -12,16 +11,21 @@ import { Container } from "@/components/ui/container";
 import { getContent } from "@/features/content/content";
 import {
   divisionIcons,
-  offeringStages,
-  quotationBasis,
-  quotationStates,
-  safeguards,
   sectors,
-  steps,
   values,
 } from "@/features/home/content";
 import { ServiceCarousel } from "@/features/home/service-carousel";
 import { Tilt } from "@/features/home/tilt";
+import {
+  CallToAction,
+  OfferingStages,
+  ProcessBand,
+  QuotationPanel,
+  Safeguards,
+  SectorsGrid,
+  sectionLead,
+  sectionTitle,
+} from "@/features/sections/sections";
 import { SystemsShowcase } from "@/features/models/systems-showcase";
 import { getDivisions, getServices } from "@/features/services/catalogue";
 import { servicePath } from "@/features/services/paths";
@@ -44,8 +48,6 @@ function Waves() {
   );
 }
 
-const sectionTitle = "text-3xl text-balance sm:text-4xl";
-const sectionLead = "mt-3 max-w-2xl text-lg text-text-muted text-pretty";
 
 export default async function HomePage() {
   const [content, divisions, services] = await Promise.all([getContent(), getDivisions(), getServices()]);
@@ -102,17 +104,8 @@ export default async function HomePage() {
         <Waves />
       </section>
 
-      {/* What the offering spans */}
       <Container className="py-10">
-        <p className="text-center font-bold text-text-muted">From first assessment to ongoing support</p>
-        <ol className="mt-4 flex flex-wrap justify-center gap-2">
-          {offeringStages.map((stage, index) => (
-            <li key={stage} className="reveal flex items-center gap-2 rounded-control bg-surface px-4 py-2 font-bold shadow-[0_4px_14px_rgb(11_38_59/0.08)]">
-              <span aria-hidden className="font-heading text-primary tabular-nums">{index + 1}</span>
-              {stage}
-            </li>
-          ))}
-        </ol>
+        <OfferingStages />
       </Container>
 
       {/* Divisions */}
@@ -204,117 +197,15 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Sectors */}
       <Container className="py-14">
-        <section aria-labelledby="sectors">
-          <h2 id="sectors" className={sectionTitle}>Solutions for every kind of customer</h2>
-          <p className={sectionLead}>
-            Homes, businesses, institutions and communities need different systems. These are the solutions most
-            relevant to each.
-          </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {sectors.map((sector) => (
-              <li key={sector.name} className="reveal min-w-0">
-                <Tilt>
-                  <div className="h-full rounded-card border border-border bg-surface p-5 shadow-[0_6px_20px_rgb(11_38_59/0.08)]">
-                    <sector.icon size={28} aria-hidden className="text-primary" />
-                    <h3 className="mt-3 font-body text-lg font-bold">{sector.name}</h3>
-                    <p className="mt-1 text-text-muted">{sector.solutions}</p>
-                  </div>
-                </Tilt>
-              </li>
-            ))}
-            <li className="reveal min-w-0">
-              <Link
-                href="/request/site-assessment"
-                className="flex h-full min-h-36 flex-col justify-between rounded-card bg-primary p-5 text-on-primary transition-colors duration-200 hover:bg-navy"
-              >
-                <span className="font-heading text-xl font-bold">Not sure what your site needs?</span>
-                <span className="inline-flex items-center gap-1 font-bold">
-                  Request a site assessment <ForwardIcon size={20} aria-hidden />
-                </span>
-              </Link>
-            </li>
-          </ul>
-        </section>
+        <SectorsGrid />
       </Container>
 
-      {/* How we work */}
-      <section aria-labelledby="approach" className="bg-navy py-16 text-white">
-        <Container>
-          <h2 id="approach" className={`${sectionTitle} text-white`}>How we work</h2>
-          <p className="mt-3 max-w-2xl text-lg text-white/85">
-            From initial assessment and system design through installation, commissioning and ongoing technical support.
-          </p>
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title} className="reveal rounded-card border-t-4 border-lime bg-footer-navy p-6">
-                <span aria-hidden className="font-heading text-5xl font-bold text-lime tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-xl text-white">{step.title}</h3>
-                <p className="mt-1 text-white/85">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <ProcessBand />
 
-      {/* Safety and quality */}
-      <Container className="py-14">
-        <section aria-labelledby="quality">
-          <h2 id="quality" className={sectionTitle}>Safety and quality on every site</h2>
-          <p className={sectionLead}>Sound engineering, responsible installation and records you can keep.</p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {safeguards.map((item) => (
-              <li key={item.title} className="reveal flex gap-4 rounded-card bg-surface p-5 shadow-[0_6px_20px_rgb(11_38_59/0.08)]">
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-card bg-aqua-100 text-primary">
-                  <item.icon size={26} aria-hidden />
-                </span>
-                <span>
-                  <h3 className="font-body text-lg font-bold">{item.title}</h3>
-                  <p className="mt-1 text-text-muted">{item.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Quotations */}
-        <section aria-labelledby="quotations" className="reveal mt-14 grid gap-8 rounded-card border border-border bg-surface p-6 shadow-[0_10px_30px_rgb(11_38_59/0.1)] sm:p-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <QuotationIcon size={36} aria-hidden className="text-primary" />
-            <h2 id="quotations" className="mt-3 text-3xl text-balance">Quotations you can read</h2>
-            <p className="mt-3 text-text-muted">
-              Every site is different, so every quotation is prepared for the site it is for.
-            </p>
-            <ButtonLink href="/request/quotation" className="mt-6">
-              Request a quotation <ForwardIcon size={20} aria-hidden />
-            </ButtonLink>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <h3 className="font-body text-lg font-bold">Based on</h3>
-              <ul className="mt-2 space-y-2">
-                {quotationBasis.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <CheckIcon size={18} aria-hidden className="shrink-0 text-primary" /> {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-body text-lg font-bold">Clearly states</h3>
-              <ul className="mt-2 space-y-2">
-                {quotationStates.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <CheckIcon size={18} aria-hidden className="shrink-0 text-primary" /> {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+      <Container className="space-y-14 py-14">
+        <Safeguards />
+        <QuotationPanel />
       </Container>
 
       {/* Vision, mission, values */}
@@ -347,29 +238,8 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Closing call to action */}
       <Container className="py-14">
-        <section aria-labelledby="start" className="reveal rounded-card bg-navy p-8 text-center text-white shadow-[0_20px_50px_rgb(11_38_59/0.3)] sm:p-14">
-          <h2 id="start" className="text-3xl text-balance text-white sm:text-5xl">Tell us about your site</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
-            Share your location and what you need. We will follow up to discuss the next step.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/request/quotation" variant="secondary">
-              Request a quotation <ForwardIcon size={20} aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="/request/site-assessment" variant="secondary">
-              Request a site assessment
-            </ButtonLink>
-            <a
-              href={company.phoneHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-control border-2 border-white px-5 font-bold text-white transition-colors duration-200 hover:bg-white hover:text-navy"
-            >
-              <PhoneIcon size={20} aria-hidden />
-              Call <span className="tabular-nums">{company.phoneDisplay}</span>
-            </a>
-          </div>
-        </section>
+        <CallToAction />
       </Container>
     </>
   );

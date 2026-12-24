@@ -17,8 +17,14 @@ Merged to `main` on 24 December 2026 with the owner's approval; production deplo
 ## Home page redesign: live
 Merged to `main` on 24 December 2026 with the owner's approval.
 
-## 3D engineering models: on branch `claude/3d-models`, awaiting owner approval
-Four interactive models (borehole, pumping, solar power, water treatment) on the home page and on five service pages, each with numbered, explained parts and links to services. Lightweight drawing for low-powered devices and where 3D is unavailable. Gradients and glass effects removed from the home page. Rules are in `WEBSITE_DESIGN_SYSTEM.md` section 8a. The explanations of what each part does are general engineering descriptions written to match the service scopes; the owner should confirm them.
+## 3D engineering models: live
+Merged to `main` on 24 December 2026 with the owner's approval.
+
+## Fuller pages and more models: on branch `claude/content-images-models`, awaiting owner approval
+Owner asked for a 3D model on every service page, a lot of content on every page, and photographs from the internet.
+- **Models:** done. Eight new models (storage, distribution, power backup, solar water heating, solar lighting, generators, electrical, smart monitoring); all 17 service pages and 5 division pages now show one.
+- **Content:** done. Every public page now carries shared sections from the business profile (process, sectors, safety and quality, quotations, call to action). Pages are roughly 4 to 9 screens long.
+- **Photographs: not done.** The owner allowed openly licensed photographs from the internet. Wikimedia Commons was added to the environment's allowed hosts but refused this session's requests (HTTP 429). No photographs have been added. Rule when they are: openly licensed only, credited, captioned as illustrative, never presented as Megaton projects.
 
 ## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.

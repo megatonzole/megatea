@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { ForwardIcon } from "@/components/icons";
 import { type ServiceLink, SystemExplorer } from "./system-explorer";
-import { type SystemId, systems } from "./systems";
+import { featuredSystems, type SystemId, systems as allSystems } from "./systems";
+
+const systems = allSystems.filter((s) => featuredSystems.includes(s.id));
 
 /** Home page: one model at a time, chosen with tabs. */
 export function SystemsShowcase({ links }: { links: Record<string, ServiceLink> }) {
