@@ -6,6 +6,9 @@ import { getDivisions, getServices } from "@/features/services/catalogue";
 import { DivisionTabs } from "@/features/services/division-tabs";
 import { ServiceBrowser } from "@/features/services/service-browser";
 
+// These pages wait for their data so that an unknown address returns a real 404.
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getDivisions()).map((division) => ({ division: division.slug }));
 }

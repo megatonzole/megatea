@@ -11,7 +11,7 @@ The owner approved the plan on 23 December 2026. Phase 1, the public website, is
 - Text-led service cards and pages; no photographs.
 - Unit tests for the catalogue and form validation; lint, typecheck, tests and build on every push.
 
-## Phase 2 (administration core): built, dashboard not yet tested signed in
+## Phase 2 (administration core): built and tested, awaiting owner approval
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
 
 Written:
@@ -24,13 +24,18 @@ Checked so far: lint, typecheck and unit tests pass. The migration was run on a 
 
 Migration `20261224001259_admin_core` was applied to the Megaton database on 24 December 2026 with the owner's approval. After that: production build passes; public pages load from the database at 360 and 1440 wide with no overflow or page errors; signed-out visits to `/admin` go to `/sign-in`; a wrong password shows an error and keeps the email.
 
-**Not yet tested:** any signed-in dashboard flow (no user account exists yet).
+**Signed-in browser test (24 December 2026, local production build against the Megaton database, temporary test accounts since deleted):** 38 of 40 checks passed. Covered: sign-in (mouse and keyboard only), navigation by role, enquiries (search, empty state, status filter, notes, status change), customers (create from enquiry, link by phone, add, edit, validation, search), services (edit shows on website, excluded wording refused, hide and restore), website wording (edit shows on home page), users (add, own-account lock, set password, deactivate ends an open session, promote), password change, sign-out, staff blocked from administrator pages, no sideways overflow at 360 wide.
+
+The two that did not pass: an unknown or hidden service address, and an unknown enquiry address, show the "Page not found" page but answer with code 200 instead of 404. Visitors see the right thing; fix before launch for search engines.
+
+Fixed during testing: signed-in pages now always render per request; the two service page routes no longer fail when regenerated after a dashboard edit.
+
+**Not tested:** the dashboard on the Vercel preview by me (login-protected), screen readers, real phones, pagination beyond one page.
 
 **Still to do:**
-1. Add the server-only `SUPABASE_SECRET_KEY` to Vercel (used only to create staff accounts and set passwords).
-2. Turn off public sign-ups in Supabase.
-3. Create the first administrator.
-4. Browser tests of every dashboard flow, preview, owner approval, then merge.
+1. `SUPABASE_SECRET_KEY` is on Vercel for Production only. Add Preview too if users should be managed from previews.
+2. Owner approval of the preview, then merge to `main`.
+3. Who is told when a new enquiry arrives (email, SMS or WhatsApp) is still undecided; today staff must open the dashboard.
 
 ## Tested (23 December 2026, local production build)
 - All pages at 320, 390, 768 and 1440px: load, no sideways overflow.
@@ -50,6 +55,7 @@ Migration `20261224001259_admin_core` was applied to the Megaton database on 24 
 - [ ] Privacy notice for the personal data the forms collect.
 - [ ] Remove the no-index setting.
 - [ ] Vercel plan suitable for commercial use; custom domain.
+- Make unknown and hidden addresses answer with code 404, not 200.
 
 ## Needed from the owner
 - [ ] Licensed photographs, with source and permission, per service

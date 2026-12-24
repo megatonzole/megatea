@@ -11,6 +11,9 @@ import { headingText } from "@/lib/heading";
 
 type Props = PageProps<"/services/[division]/[service]">;
 
+// These pages wait for their data so that an unknown address returns a real 404.
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getServices()).map((service) => ({ division: service.division, service: service.slug }));
 }
