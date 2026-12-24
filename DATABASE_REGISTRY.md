@@ -39,9 +39,9 @@ Security: Row Level Security on. Visitors (`anon`, `authenticated`) may insert t
 6. Issued quotations and invoices are immutable; corrections are new records that reference the original.
 7. Personal data is collected only where a workflow needs it.
 
-## 1a. Phase 2 tables (migration `20261224000000_admin_core`)
+## 1a. Phase 2 tables (migration `20261224001259_admin_core`)
 
-**State: written and tested on a local scratch database. Not yet applied to the Megaton database.** Update this line when it is applied.
+**State: applied to the Megaton database on 24 December 2026** (5 divisions, 17 services and 6 wording blocks seeded; 0 users).
 
 Every table has Row Level Security on. "Staff" means a signed-in user whose profile is active; "administrator" is staff with the administrator role. Visitors are anonymous.
 
@@ -76,4 +76,4 @@ Column-level detail is written when each phase is approved, not before.
 |---|---|---|
 | 0.1 | 2026-12-23 | Recorded the empty starting state and the proposed tables. |
 | 0.2 | 2026-12-23 | Created `enquiries` with insert-only public access. |
-| 0.3 | 24 December 2026 | Phase 2 tables documented (migration written, awaiting approval to apply). First migration file renamed to match the version recorded in the database |
+| 0.3 | 24 December 2026 | Phase 2 tables documented (migration applied 24 December 2026). First migration file renamed to match the version recorded in the database |

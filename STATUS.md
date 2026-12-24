@@ -11,7 +11,7 @@ The owner approved the plan on 23 December 2026. Phase 1, the public website, is
 - Text-led service cards and pages; no photographs.
 - Unit tests for the catalogue and form validation; lint, typecheck, tests and build on every push.
 
-## Phase 2 (administration core): code written, waiting on the database
+## Phase 2 (administration core): built, dashboard not yet tested signed in
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
 
 Written:
@@ -22,12 +22,15 @@ Written:
 
 Checked so far: lint, typecheck and unit tests pass. The migration was run on a throwaway local database and the access rules were tested there as visitor, staff, deactivated user and administrator.
 
-**Not yet done, so the branch does not build or run yet:**
-1. Apply migration `20261224000000_admin_core` to the Megaton database (needs the owner's approval).
-2. Add the server-only `SUPABASE_SECRET_KEY` to Vercel (used only to create staff accounts and set passwords).
-3. Turn off public sign-ups in Supabase.
-4. Create the first administrator.
-5. Full build, browser tests of every dashboard flow, preview, owner approval, then merge.
+Migration `20261224001259_admin_core` was applied to the Megaton database on 24 December 2026 with the owner's approval. After that: production build passes; public pages load from the database at 360 and 1440 wide with no overflow or page errors; signed-out visits to `/admin` go to `/sign-in`; a wrong password shows an error and keeps the email.
+
+**Not yet tested:** any signed-in dashboard flow (no user account exists yet).
+
+**Still to do:**
+1. Add the server-only `SUPABASE_SECRET_KEY` to Vercel (used only to create staff accounts and set passwords).
+2. Turn off public sign-ups in Supabase.
+3. Create the first administrator.
+4. Browser tests of every dashboard flow, preview, owner approval, then merge.
 
 ## Tested (23 December 2026, local production build)
 - All pages at 320, 390, 768 and 1440px: load, no sideways overflow.
