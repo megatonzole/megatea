@@ -90,6 +90,35 @@ The site is selectively 3D: models appear only where they explain something. The
 - **Reduced motion:** no automatic turning and no camera easing.
 - **Restraint:** flat brand colours; no gradients or glass effects on bands and cards; one model on screen at a time.
 
+## 8b. Layout and horizontal collections (owner brief, 24 December 2026)
+These apply to every page from now on.
+
+**Width**
+- Page content uses about 95% of the viewport (92% on phones), capped at 1840px. This is the shared `Container`; do not set page widths anywhere else.
+- Paragraph text keeps its own maximum line length inside the wide container.
+- The page itself must never scroll sideways. Only a card collection scrolls horizontally, inside its own bounds.
+
+**Cards in a collection**
+- Compact, one size per collection: a 4:3 image, a title, at most two lines of summary, one line of meta.
+- About 5.5 cards across on wide desktops, stepping down to about 4.3, 3.3, 2.2 and 1.25 on smaller screens. The fraction is deliberate: the partly visible next card is the sign that there is more.
+- Depth is limited to a shadow, a slight tilt towards the mouse pointer and a small image zoom on hover. None of it runs for touch or reduced-motion users.
+
+**Browsing a collection** (`components/ui/card-rail.tsx`, the only horizontal collection component)
+- Touch: swipe. Trackpad: horizontal gesture. Mouse: click and drag, with momentum. Keyboard: focus the collection, then Left and Right (Home and End for the ends).
+- Cards snap into place.
+- No previous/next buttons, no item counters, no page dots, no "View all" links on a collection.
+- A drag never opens a card. Only a deliberate click or Enter does.
+- Reduced motion: no momentum and no smooth scrolling; positions change at once.
+
+**Categories**
+- Where a collection has categories, they are tabs above it. Switching tabs replaces the cards in place; visitors do not scroll past every category.
+- The selected tab is kept in the page address (`?category=`), so it can be shared and is restored on return.
+
+**Detail pages**
+- Every card opens its own permanent page, never a popup. Its back link returns to the same category with that card in view.
+- Gallery collections group related photographs by engineering activity (`features/gallery/collections.ts`). Each page has: photographs and clips, about the work, how it is carried out, equipment and technology, purpose and benefits, related services, and an enquiry action.
+- Text describes what the photographs show and how such work is generally done. No client, place, date, quantity or brand is stated unless the owner supplies it.
+
 ## 9. Change log
 | Version | Date | Change |
 |---|---|---|
@@ -99,3 +128,4 @@ The site is selectively 3D: models appear only where they explain something. The
 | 0.4 | 24 December 2026 | 3D engineering models; gradients and glass effects removed from the home page |
 | 0.5 | 24 December 2026 | Models on every service and division page; shared content sections on every public page |
 | 0.6 | 24 December 2026 | Owner-supplied photographs: stored in `public/photos`, shown through `PhotoGrid` (4:5 tiles, larger view with description and service link) and the Gallery page. Real photographs only, cropped at most; captions describe what is visible and claim nothing else |
+| 0.7 | 24 December 2026 | Section 8b: near full-width layout, the shared card rail, category tabs and gallery collection pages |

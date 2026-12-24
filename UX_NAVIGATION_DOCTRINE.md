@@ -19,6 +19,8 @@ Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 ar
 | Division | `/services/[division]` | Open a service |
 | Service | `/services/[division]/[service]` | Request a quotation |
 | Projects | `/projects` | Open a project |
+| Gallery | `/gallery` | Open a collection |
+| Gallery collection | `/gallery/[slug]` | Request a quotation |
 | About us | `/about` | Request a quotation |
 | Request a quotation | `/request/quotation` | Send request |
 | Request a site assessment | `/request/site-assessment` | Send request |

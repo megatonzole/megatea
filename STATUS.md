@@ -26,10 +26,16 @@ Merged to `main` on 24 December 2026 with the owner's approval. Wikimedia Common
 ## Owner's photographs and gallery: live
 Merged to `main` on 24 December 2026 with the owner's approval. The owner confirmed on the same day that all the photographs and clips are Megaton's own.
 
-## Photographs, round 2: on branch `claude/photos-round-2`, awaiting owner approval
-- Two water treatment photographs added, cropped so that a plate naming another company is not shown (owner's instruction; the full-frame original with the plate is not published).
-- One more clip added, cropped clear of a social-media watermark (owner confirmed it is Megaton's own). Its duplicate is not used.
-- Total: 27 photographs, 5 clips. Ten service pages now have photographs; the other seven show "Photographs coming soon" (owner's instruction).
+## Photographs, round 2: live
+Merged to `main` on 24 December 2026 with the owner's approval. 27 photographs, 5 clips.
+
+## Gallery revamp and wider layout: on branch `claude/gallery-revamp`, awaiting owner approval
+- Shared layout is now about 95% of the viewport on every page (`Container`).
+- `/gallery` is a tabbed, swipeable collection of 11 engineering activities; each opens a permanent page at `/gallery/[slug]`.
+- New shared `CardRail` (swipe, drag, trackpad, keyboard; no arrows or counters). The home page service carousel uses it too.
+- Rules recorded in `WEBSITE_DESIGN_SYSTEM.md` section 8b.
+- **Owner to confirm:** the written descriptions on the 11 collection pages (how the work is carried out, equipment, benefits). They are general descriptions, not records of specific jobs.
+- Not done from the owner's mockup: the phone bottom navigation bar (it would change every page; the brief said not to redesign other pages yet), and mockup cards whose pictures were not real photographs.
 
 ## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
