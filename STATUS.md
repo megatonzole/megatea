@@ -11,7 +11,13 @@ The owner approved the plan on 23 December 2026. Phase 1, the public website, is
 - Text-led service cards and pages; no photographs.
 - Unit tests for the catalogue and form validation; lint, typecheck, tests and build on every push.
 
-## Phase 2 (administration core): built and tested, awaiting owner approval
+## Phase 2 (administration core): live
+Merged to `main` on 24 December 2026 with the owner's approval; production deploy ready.
+
+## Home page redesign: on branch `claude/home-rich`, awaiting owner approval
+Owner asked for a fuller, more engaging home page, a more visible navigation bar and 3D/animated presentation. Built: white sticky header; hero with floating fact tiles and moving waves; divisions with their services; swipeable carousel of all 17 services; 11 customer sectors; how we work; safety and quality; quotations; vision, mission and values; closing call to action. All wording is from the business profile. No project counts, testimonials or photographs are shown because none have been verified or supplied.
+
+## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
 
 Written:

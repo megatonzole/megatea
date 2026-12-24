@@ -7,7 +7,7 @@ import { SiteNav } from "./site-nav";
 
 export function SiteHeader() {
   return (
-    <header className="relative border-b border-wave-light/40 bg-header">
+    <header className="sticky top-0 z-30 border-b border-border bg-header shadow-[0_2px_12px_rgb(11_38_59/0.12)]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-30 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2"

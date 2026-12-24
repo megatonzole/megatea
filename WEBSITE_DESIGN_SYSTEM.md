@@ -38,7 +38,7 @@ The brief asks for a "clean, subtle aquatic colour theme" and a water-wave foote
 |---|---|---|
 | `aqua-50` | #EAF8FC | Lightest tint, alternating bands |
 | `aqua-100` | #D5F1F9 | Page background |
-| `aqua-200` | #AEE3F2 | Header band |
+| `aqua-200` | #AEE3F2 | Accent fills (was the header band until 24 December 2026) |
 | `wave-light` | #2A9CC4 | Footer wave, upper layer |
 | `wave-deep` | #0B5C8A | Footer wave, lower layer |
 
@@ -49,7 +49,7 @@ Success uses emerald. Warning #8A4B00, error #B42318, information #175CD3, disab
 Navy on aqua-100, navy on white, white on emerald, white on navy and emerald on white all exceed 4.5:1. Lime on white fails and is not used for text.
 
 ## 3. Logo
-**Approved.** The owner supplied the logo (`public/megaton-logo.svg`) and favicon (`src/app/icon.svg`) on 23 December 2026. Both files are used unmodified: never recolour, redraw, crop or re-typeset them. The header shows the full logo at 36–44px height on the aqua header band. This logo replaces the different mark drawn in the mockups.
+**Approved.** The owner supplied the logo (`public/megaton-logo.svg`) and favicon (`src/app/icon.svg`) on 23 December 2026. Both files are used unmodified: never recolour, redraw, crop or re-typeset them. The header shows the full logo at 36–44px height on the white header band. This logo replaces the different mark drawn in the mockups.
 
 ## 4. Layout and spacing
 - 4px spacing scale: 4, 8, 12, 16, 24, 32, 48.
@@ -72,10 +72,15 @@ Lucide outline only, mapped once in a shared registry per `ALL_SYSTEMS.md` secti
 **Pending.** Authentic, properly licensed engineering photographs only. The mockup photographs are treated as layout references, not publishable assets: their source and licence are unknown. No AI-generated or stock imagery is presented as Megaton work. Where a service has no approved photo, its card and page use a typography-led layout with no image, not a stand-in picture.
 
 ## 8. Motion and accessibility
-Transitions 150–250ms, disabled under reduced-motion. WCAG 2.2 AA: keyboard access, visible focus, landmarks, accessible names, zoom never disabled.
+Transitions 150–250ms, disabled under reduced-motion.
+
+**Header (owner request, 24 December 2026):** white background with a soft shadow, fixed to the top while scrolling, so the logo and links stay visible over any section.
+
+**Decorative motion (owner request, 24 December 2026):** the home page uses depth and movement to engage visitors: sections rise into view on scroll, cards tilt towards the mouse, the service carousel turns cards as they pass (coverflow), the hero tiles float and the waves drift. Rules: motion is decoration only and never carries information; all content is readable with it off; everything is disabled under reduced-motion; scroll effects use CSS only and simply do not run in browsers without support; tilt applies to mouse pointers only. Styles live in `src/app/globals.css` (`.reveal`, `.coverflow`, `.tilt`, `.tile-3d`, `.wave-drift`). WCAG 2.2 AA: keyboard access, visible focus, landmarks, accessible names, zoom never disabled.
 
 ## 9. Change log
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-23 | First draft from the corporate design system, the brief and three approved mockups. |
 | 0.2 | 2026-12-23 | Owner approved the plan; logo and favicon supplied; phase 1 built without photographs. |
+| 0.3 | 24 December 2026 | White sticky header; decorative motion rules; content-rich home page |
