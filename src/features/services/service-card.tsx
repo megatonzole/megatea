@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ForwardIcon } from "@/components/icons";
 import { type Service, servicePath } from "./paths";
 
-// Text-led card: no photograph is shown until an approved, licensed one exists.
+// Text-led card. Photographs are shown on the service page and in the gallery.
 export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link

@@ -98,3 +98,4 @@ The site is selectively 3D: models appear only where they explain something. The
 | 0.3 | 24 December 2026 | White sticky header; decorative motion rules; content-rich home page |
 | 0.4 | 24 December 2026 | 3D engineering models; gradients and glass effects removed from the home page |
 | 0.5 | 24 December 2026 | Models on every service and division page; shared content sections on every public page |
+| 0.6 | 24 December 2026 | Owner-supplied photographs: stored in `public/photos`, shown through `PhotoGrid` (4:5 tiles, larger view with description and service link) and the Gallery page. Real photographs only, cropped at most; captions describe what is visible and claim nothing else |

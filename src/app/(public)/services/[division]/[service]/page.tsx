@@ -7,6 +7,9 @@ import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { SystemExplorer } from "@/features/models/system-explorer";
 import { getSystem, systemForService } from "@/features/models/systems";
+import { ClipList } from "@/features/photos/clip-list";
+import { PhotoGrid } from "@/features/photos/photo-grid";
+import { clipsForService, photosForService } from "@/features/photos/photos";
 import { CallToAction, ProcessBand, QuotationPanel, Safeguards } from "@/features/sections/sections";
 import { getDivisions, getServices } from "@/features/services/catalogue";
 import { servicePath } from "@/features/services/paths";
@@ -46,6 +49,9 @@ export default async function ServicePage({ params }: Props) {
   // A part never links to the page the visitor is already on.
   const { [service.slug]: _current, ...otherLinks } = links;
   void _current;
+
+  const sitePhotos = photosForService(service.slug);
+  const siteClips = clipsForService(service.slug);
 
   return (
     <>
@@ -112,6 +118,26 @@ export default async function ServicePage({ params }: Props) {
           </section>
         </div>
       </div>
+
+      {sitePhotos.length > 0 ? (
+        <section aria-labelledby="on-site" className="mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="on-site" className="text-3xl text-balance sm:text-4xl">On site</h2>
+            <Link href="/gallery" className="inline-flex min-h-11 items-center gap-1 font-bold text-primary underline-offset-4 hover:underline">
+              See the full gallery <ForwardIcon size={18} aria-hidden />
+            </Link>
+          </div>
+          <p className="mt-3 max-w-2xl text-lg text-text-muted">Select a photograph to see it larger.</p>
+          <div className="mt-6">
+            <PhotoGrid photos={sitePhotos} />
+          </div>
+          {siteClips.length > 0 ? (
+            <div className="mt-6">
+              <ClipList clips={siteClips} />
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       {systemId ? (
         <section aria-label="Interactive model" className="mt-14">

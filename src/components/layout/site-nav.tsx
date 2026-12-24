@@ -8,6 +8,7 @@ import { CloseIcon, MenuIcon } from "@/components/icons";
 const links = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About us" },
 ];
 

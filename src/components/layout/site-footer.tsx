@@ -56,6 +56,9 @@ export async function SiteFooter() {
             <p className="font-bold text-lime">Company</p>
             <ul className="mt-2">
               <li>
+                <Link href="/gallery" className="inline-flex min-h-9 items-center underline-offset-4 hover:underline">Gallery</Link>
+              </li>
+              <li>
                 <Link href="/about" className="inline-flex min-h-9 items-center underline-offset-4 hover:underline">About us</Link>
               </li>
               <li>

@@ -16,6 +16,8 @@ import {
 } from "@/features/home/content";
 import { ServiceCarousel } from "@/features/home/service-carousel";
 import { Tilt } from "@/features/home/tilt";
+import { PhotoGrid } from "@/features/photos/photo-grid";
+import { featuredPhotoIds, photos } from "@/features/photos/photos";
 import {
   CallToAction,
   OfferingStages,
@@ -196,6 +198,28 @@ export default async function HomePage() {
           </div>
         </Container>
       </section>
+
+      <Container className="py-14">
+        <section aria-labelledby="on-site">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="on-site" className={sectionTitle}>On site</h2>
+            <Link href="/gallery" className="inline-flex min-h-11 items-center gap-1 font-bold text-primary underline-offset-4 hover:underline">
+              See the full gallery <ForwardIcon size={18} aria-hidden />
+            </Link>
+          </div>
+          <p className={sectionLead}>
+            Boreholes, pumps, storage, solar and power. Select a photograph to see it larger and to open the service it
+            shows.
+          </p>
+          <div className="mt-8">
+            <PhotoGrid
+              photos={featuredPhotoIds.flatMap((id) => photos.filter((p) => p.id === id))}
+              links={serviceLinks}
+              columns="grid-cols-2 lg:grid-cols-4"
+            />
+          </div>
+        </section>
+      </Container>
 
       <Container className="py-14">
         <SectorsGrid />

@@ -20,11 +20,14 @@ Merged to `main` on 24 December 2026 with the owner's approval.
 ## 3D engineering models: live
 Merged to `main` on 24 December 2026 with the owner's approval.
 
-## Fuller pages and more models: on branch `claude/content-images-models`, awaiting owner approval
-Owner asked for a 3D model on every service page, a lot of content on every page, and photographs from the internet.
-- **Models:** done. Eight new models (storage, distribution, power backup, solar water heating, solar lighting, generators, electrical, smart monitoring); all 17 service pages and 5 division pages now show one.
-- **Content:** done. Every public page now carries shared sections from the business profile (process, sectors, safety and quality, quotations, call to action). Pages are roughly 4 to 9 screens long.
-- **Photographs: not done.** The owner allowed openly licensed photographs from the internet. Wikimedia Commons was added to the environment's allowed hosts but refused this session's requests (HTTP 429). No photographs have been added. Rule when they are: openly licensed only, credited, captioned as illustrative, never presented as Megaton projects.
+## Fuller pages and more models: live
+Merged to `main` on 24 December 2026 with the owner's approval. Wikimedia Commons refused this session's requests, so no internet photographs were added.
+
+## Owner's photographs and gallery: on branch `claude/site-photos`, awaiting owner approval
+The owner supplied photographs and clips by WhatsApp export on 24 December 2026.
+- **Used:** 25 photographs in `public/photos/` and 4 silent clips in `public/videos/`, catalogued with descriptions in `src/features/photos/photos.ts`. Shown on the home page, the division pages, 9 service pages and a new Gallery page (`/gallery`, in the main navigation). Each photograph belongs to one service. Only cropping and re-encoding were applied; nothing was generated or retouched.
+- **Held back, owner to decide:** two photographs of a water treatment unit (one shows another company's "sold and serviced by" plate); two clips and two photographs carrying a TikTok account watermark (the two photographs duplicate clean ones already used).
+- **Open:** owner to confirm the photographs are Megaton's own work and that the people shown agree to appear. Captions claim no client, place or date.
 
 ## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
