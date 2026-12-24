@@ -126,3 +126,16 @@ h4 {
 .rail-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .rail-dragging a { pointer-events: none; }
 .rail a, .rail img { -webkit-user-drag: none; }
+
+/* Photographs drift slightly inside their frame as a card crosses the row. */
+@keyframes rail-parallax {
+  from { transform: scale(1.1) translateX(3%); }
+  to { transform: scale(1.1) translateX(-3%); }
+}
+.rail-card { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .rail-card:hover { transform: translateY(-4px); }
+  @supports (animation-timeline: view()) {
+    .rail-parallax { animation: rail-parallax linear both; animation-timeline: view(inline); }
+  }
+}

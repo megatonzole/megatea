@@ -7,15 +7,18 @@ import { useEffect, useRef } from "react";
  * so touch swiping and trackpad gestures work natively. On top of that:
  * - mouse: click and drag, with momentum; a drag never triggers a card's link
  * - keyboard: focus the list, then Left/Right (Home/End for the ends)
- * - cards snap into place and the next one is left partly visible
+ * - cards snap into place
  * There are no arrow buttons, counters or page dots. Children must be <li>.
  */
 export function CardRail({
   label,
   children,
   className = "",
+  restoreKey,
 }: {
   label: string;
+  /** When set, the scroll position is remembered for this browser tab under this name. */
+  restoreKey?: string;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -26,6 +29,31 @@ export function CardRail({
     const state = drag.current;
     return () => cancelAnimationFrame(state.frame);
   }, []);
+
+  // Remember where the visitor was, so coming back does not restart the row.
+  useEffect(() => {
+    const el = list.current;
+    if (!el || !restoreKey) return;
+    const name = `rail:${restoreKey}`;
+    try {
+      const saved = Number(window.sessionStorage.getItem(name));
+      if (saved > 0) el.scrollLeft = saved;
+    } catch {}
+    let timer = 0;
+    const save = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        try {
+          window.sessionStorage.setItem(name, String(Math.round(el.scrollLeft)));
+        } catch {}
+      }, 150);
+    };
+    el.addEventListener("scroll", save, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      el.removeEventListener("scroll", save);
+    };
+  }, [restoreKey]);
 
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -132,6 +160,9 @@ export function CardRail({
   );
 }
 
-/** Card widths that leave the next card partly visible: about 5.5 across on wide screens. */
+/**
+ * Card widths. Desktop shows exactly five complete cards (four on small laptops);
+ * tablets and phones leave the next card partly visible to invite a swipe.
+ */
 export const railItem =
-  "min-w-0 shrink-0 snap-start basis-[78%] sm:basis-[44%] md:basis-[30%] lg:basis-[23%] xl:basis-[19%] 2xl:basis-[17.4%]";
+  "min-w-0 shrink-0 snap-start basis-[78%] sm:basis-[44%] md:basis-[30%] lg:basis-[calc((100%-3rem)/4)] xl:basis-[calc((100%-4rem)/5)]";

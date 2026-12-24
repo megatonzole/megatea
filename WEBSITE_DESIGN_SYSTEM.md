@@ -99,20 +99,27 @@ These apply to every page from now on.
 - The page itself must never scroll sideways. Only a card collection scrolls horizontally, inside its own bounds.
 
 **Cards in a collection**
-- Compact, one size per collection: a 4:3 image, a title, at most two lines of summary, one line of meta.
-- About 5.5 cards across on wide desktops, stepping down to about 4.3, 3.3, 2.2 and 1.25 on smaller screens. The fraction is deliberate: the partly visible next card is the sign that there is more.
-- Depth is limited to a shadow, a slight tilt towards the mouse pointer and a small image zoom on hover. None of it runs for touch or reduced-motion users.
+- One size per collection: a 4:3 photograph, the service category, a title (two lines at most), a plain-language description (three lines at most) and one chevron at the bottom right. Heights, text positions and spacing are identical across the row.
+- The whole card is the link.
+- Desktop shows exactly five complete cards (four between 1024 and 1279 pixels wide). Tablets show about 3.3 and phones about 1.25, so the partly visible next card invites a swipe.
+- Depth is limited to a shadow, a small lift on hover, and a slight drift of the photograph inside its frame as the card crosses the row. None of it runs for reduced-motion users.
 
 **Browsing a collection** (`components/ui/card-rail.tsx`, the only horizontal collection component)
 - Touch: swipe. Trackpad: horizontal gesture. Mouse: click and drag, with momentum. Keyboard: focus the collection, then Left and Right (Home and End for the ends).
 - Cards snap into place.
 - No previous/next buttons, no item counters, no page dots, no "View all" links on a collection.
-- A drag never opens a card. Only a deliberate click or Enter does.
+- A drag or swipe never opens a card. Only a deliberate click, tap or Enter does.
+- A collection remembers its position for the browser tab, so returning to it does not restart the row.
 - Reduced motion: no momentum and no smooth scrolling; positions change at once.
 
-**Categories**
-- Where a collection has categories, they are tabs above it. Switching tabs replaces the cards in place; visitors do not scroll past every category.
+**Category tabs**
+- Tabs sit above the collection on one line: a Lucide outline icon and a label each, no counts. The active tab has a pale green background and a green underline.
+- Switching tabs replaces the cards in place, with no page reload.
 - The selected tab is kept in the page address (`?category=`), so it can be shared and is restored on return.
+
+**Navigation bars**
+- Tablet and desktop: the top bar. Phones: a fixed bottom bar with the same four destinations (Home, Services, Gallery, About us), each with an icon and a label. There is no hamburger menu.
+- The call button stays in the header on every size.
 
 **Detail pages**
 - Every card opens its own permanent page, never a popup. Its back link returns to the same category with that card in view.
@@ -129,3 +136,4 @@ These apply to every page from now on.
 | 0.5 | 24 December 2026 | Models on every service and division page; shared content sections on every public page |
 | 0.6 | 24 December 2026 | Owner-supplied photographs: stored in `public/photos`, shown through `PhotoGrid` (4:5 tiles, larger view with description and service link) and the Gallery page. Real photographs only, cropped at most; captions describe what is visible and claim nothing else |
 | 0.7 | 24 December 2026 | Section 8b: near full-width layout, the shared card rail, category tabs and gallery collection pages |
+| 0.8 | 24 December 2026 | Gallery mockup approved by the owner: icon tabs, five complete cards on desktop, card anatomy, remembered positions, phone bottom bar |

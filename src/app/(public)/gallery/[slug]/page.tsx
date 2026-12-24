@@ -39,12 +39,25 @@ export default async function CollectionPage({ params }: PageProps<"/gallery/[sl
 
   return (
     <Container className="py-8">
-      <Link href={back} className="inline-flex min-h-11 items-center gap-1 font-bold hover:text-primary">
-        <BackIcon size={20} aria-hidden />
-        Gallery{division ? `: ${headingText(division.label)}` : ""}
-      </Link>
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-x-1 font-bold">
+          <li>
+            <Link href="/gallery" className="inline-flex min-h-11 items-center hover:text-primary">Gallery</Link>
+          </li>
+          {division ? (
+            <li className="flex items-center gap-1">
+              <ForwardIcon size={18} aria-hidden className="text-text-muted" />
+              <Link href={back} className="inline-flex min-h-11 items-center hover:text-primary">{division.label}</Link>
+            </li>
+          ) : null}
+          <li className="flex items-center gap-1 text-text-muted" aria-current="page">
+            <ForwardIcon size={18} aria-hidden />
+            {collection.title}
+          </li>
+        </ol>
+      </nav>
 
-      <header className="mt-4 max-w-4xl">
+      <header className="mt-2 max-w-4xl">
         <h1 className="text-3xl text-balance sm:text-4xl lg:text-5xl">{collection.title}</h1>
         <p className="mt-3 text-lg text-pretty">{collection.summary}</p>
       </header>

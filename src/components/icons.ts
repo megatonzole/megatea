@@ -24,6 +24,10 @@ export {
   Eye as PublishedIcon,
   EyeOff as HiddenIcon,
   ExternalLink as ExternalLinkIcon,
+  House as NavHomeIcon,
+  Images as GalleryIcon,
+  Info as AboutIcon,
+  Layers as AllWorkIcon,
   ArrowLeft as PreviousIcon,
   ArrowRight as NextIcon,
   // Divisions

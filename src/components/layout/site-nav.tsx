@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { CloseIcon, MenuIcon } from "@/components/icons";
+import { AboutIcon, GalleryIcon, NavHomeIcon, ServicesIcon } from "@/components/icons";
 
+// The same four destinations everywhere: a top bar from tablet width up,
+// a bottom bar on phones (within reach of the thumb).
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/about", label: "About us" },
+  { href: "/", label: "Home", icon: NavHomeIcon },
+  { href: "/services", label: "Services", icon: ServicesIcon },
+  { href: "/gallery", label: "Gallery", icon: GalleryIcon },
+  { href: "/about", label: "About us", icon: AboutIcon },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -18,52 +19,56 @@ function isActive(pathname: string, href: string) {
 
 export function SiteNav() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  const items = links.map((link) => {
-    const active = isActive(pathname, link.href);
-    return (
-      <li key={link.href}>
-        <Link
-          href={link.href}
-          aria-current={active ? "page" : undefined}
-          onClick={() => setOpen(false)}
-          className={`flex min-h-11 items-center border-b-4 px-1 text-base font-bold transition-colors duration-200 ${
-            active ? "border-primary text-primary" : "border-transparent text-text hover:text-primary"
-          }`}
-        >
-          {link.label}
-        </Link>
-      </li>
-    );
-  });
-
   return (
-    <>
-      <nav aria-label="Main" className="hidden md:block">
-        <ul className="flex items-center gap-8">{items}</ul>
-      </nav>
+    <nav aria-label="Main" className="hidden md:block">
+      <ul className="flex items-center gap-8">
+        {links.map((link) => {
+          const active = isActive(pathname, link.href);
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-11 items-center border-b-4 px-1 text-base font-bold transition-colors duration-200 ${
+                  active ? "border-primary text-primary" : "border-transparent text-text hover:text-primary"
+                }`}
+              >
+                {link.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
 
-      <button
-        type="button"
-        className="inline-flex size-11 items-center justify-center rounded-control text-text md:hidden"
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? <CloseIcon size={24} aria-hidden /> : <MenuIcon size={24} aria-hidden />}
-        <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-      </button>
-
-      {open ? (
-        <nav
-          id="mobile-menu"
-          aria-label="Main"
-          className="absolute inset-x-0 top-full z-20 border-b border-border bg-header px-4 pb-4 md:hidden"
-        >
-          <ul className="flex flex-col">{items}</ul>
-        </nav>
-      ) : null}
-    </>
+export function BottomNav() {
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-header pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_12px_rgb(11_38_59/0.12)] md:hidden"
+    >
+      <ul className="grid grid-cols-4">
+        {links.map((link) => {
+          const active = isActive(pathname, link.href);
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 border-t-4 text-xs font-bold ${
+                  active ? "border-primary text-primary" : "border-transparent text-text"
+                }`}
+              >
+                <link.icon size={22} aria-hidden />
+                {link.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

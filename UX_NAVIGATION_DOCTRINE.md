@@ -1,5 +1,5 @@
 # Megaton — UX and Navigation Doctrine
-**Version:** 0.2 (site map approved 23 December 2026) | **Date:** 23 December 2026
+**Version:** 0.3 (journey rules added 24 December 2026) | **Date:** 24 December 2026
 
 Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 are the baseline; this document applies them to Megaton.
 
@@ -19,8 +19,8 @@ Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 ar
 | Division | `/services/[division]` | Open a service |
 | Service | `/services/[division]/[service]` | Request a quotation |
 | Projects | `/projects` | Open a project |
-| Gallery | `/gallery` | Open a collection |
-| Gallery collection | `/gallery/[slug]` | Request a quotation |
+| Gallery | `/gallery` (category in `?category=`) | Open an activity |
+| Engineering activity | `/gallery/[slug]` | Request a quotation |
 | About us | `/about` | Request a quotation |
 | Request a quotation | `/request/quotation` | Send request |
 | Request a site assessment | `/request/site-assessment` | Send request |
@@ -28,7 +28,19 @@ Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 ar
 | Customer portal | `/account/...` | Depends on page |
 | Administration | `/admin/...` | Depends on page |
 
-Top navigation as built in phase 1: Home, Services, About us, Call 0708 402 367. Projects joins when verified projects exist and Account joins when sign-in is built in phase 2; a link is never shown before its page exists. Contact details live in the footer and on the request pages, so there is no separate Contact tab.
+Navigation as built: Home, Services, Gallery, About us, and Call 0708 402 367. On tablet and desktop these are a top bar; on phones the four destinations are a fixed bottom bar and the call button stays in the header. Projects joins when verified projects exist; a link is never shown before its page exists. Contact details live in the footer and on the request pages, so there is no separate Contact tab.
+
+## 2a. The unified journey (owner brief, 24 December 2026)
+Gallery → Category → Engineering activity → Related service → Enquiry. The rules below are permanent and apply to every later page.
+
+1. **Each step is a page with its own address.** No step lives in a popup. Enlarging a photograph is the one overlay allowed, because it does not move the visitor along the journey.
+2. **Each page links to the next step and back to the previous one.** An activity page shows a breadcrumb (Gallery, its category, the activity), its related services and an enquiry action. A service page offers a quotation and a site assessment.
+3. **Context is carried forward.** An enquiry opened from an activity or a service arrives with that service already selected, so the visitor never re-enters what the site already knows.
+4. **Context is kept on return.** The selected category is in the address. A card collection remembers its horizontal position. The browser's back and forward buttons, the breadcrumb and the back link all return to the same category and position.
+5. **Changing category never reloads the page** and never scrolls the visitor away from where they were.
+6. **Same design language at every step:** the same container width, cards, buttons, headings and navigation bars.
+7. **Navigation is always in reach:** top bar on tablet and desktop, bottom bar on phones, the same four destinations in the same order.
+8. **Nothing redundant.** If two controls do the same thing, one of them goes.
 
 ## 3. Services structure
 Five divisions hold the 17 services. The assignment below is proposed; the business profile lists the divisions and the services but does not map every service to a division.

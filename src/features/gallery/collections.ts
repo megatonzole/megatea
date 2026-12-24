@@ -29,7 +29,7 @@ export const collections: Collection[] = [
     slug: "borehole-head-works",
     division: "water-borehole",
     title: "Borehole head works",
-    summary: "Finishing a borehole at the surface, and the first water at the outlet.",
+    summary: "Completing the wellhead and securing the water outlet for dependable operation.",
     description: [
       "Once a borehole has been drilled and lined, the work moves to the surface: the head of the borehole is fitted and closed, and the outlet pipework is connected.",
       "These photographs show a crew at the head of a borehole, surrounded by the rock cuttings brought up during drilling, and water flowing from a finished outlet in open country. The clips show water arriving at the surface and a rig on site with casing pipes laid out ready.",
@@ -53,8 +53,8 @@ export const collections: Collection[] = [
   {
     slug: "water-discharge-observation",
     division: "water-borehole",
-    title: "Water discharge and flow observation",
-    summary: "Pumping a borehole and watching what it delivers at the outlet.",
+    title: "Water discharge and flow testing",
+    summary: "Observing water discharge to assess borehole output and guide pump selection.",
     description: [
       "Pumping a borehole and observing the water it delivers is how its performance is understood. The flow at the outlet is watched, and the water level in the borehole is followed as pumping continues and after it stops.",
       "These photographs and clips show water discharging from borehole outlets: into a stone-lined chamber, into a concrete chamber, and into a bucket held under the pipe in open country.",
@@ -79,7 +79,7 @@ export const collections: Collection[] = [
     slug: "submersible-pump-installation",
     division: "water-borehole",
     title: "Submersible pump installation",
-    summary: "Lowering a submersible pump, its cable and pipework into a borehole.",
+    summary: "Lowering and connecting the pump that delivers water from the borehole to the surface.",
     description: [
       "A submersible pump works under water, deep inside the borehole. It is lowered on its pipework together with its power cable, one length at a time, until it reaches its setting depth.",
       "These photographs show a submersible pump and its cable held by the rig above a borehole, and a crew guiding pipework down the hole with cable and pipe lengths laid out beside them.",
@@ -103,8 +103,8 @@ export const collections: Collection[] = [
   {
     slug: "borehole-servicing-in-town",
     division: "water-borehole",
-    title: "Borehole servicing on built-up sites",
-    summary: "Working over boreholes in yards, car parks and streets.",
+    title: "Borehole servicing",
+    summary: "Inspecting and maintaining existing boreholes, including sites with limited access.",
     description: [
       "Many boreholes sit in tight places: a paved yard, a car park, the edge of a street. Servicing them means bringing a rig in, opening the chamber and lifting the pump and pipework out without disrupting the site more than necessary.",
       "These photographs show a rig set up over a borehole chamber in a paved yard, pipe lengths laid out in a car park while the rig works, and a crew handling pipework beside a street of apartment blocks.",
@@ -129,7 +129,7 @@ export const collections: Collection[] = [
     slug: "solar-pumping-arrays",
     division: "solar-renewable",
     title: "Solar pumping arrays",
-    summary: "Solar arrays that power water pumps on farms and in open country.",
+    summary: "Installing solar-powered pumping systems to reduce reliance on grid electricity.",
     description: [
       "Where there is no mains power nearby, a solar array can run the pump. The panels are raised on a steel frame, and a controller beneath them drives the pump from the power the panels produce.",
       "These photographs show raised arrays in a ploughed field, in dry grassland and beside a small shed, each with its control box on the frame, and panels carried above a storage tank on a stone pump house. The clip shows water at a borehole outlet and then the array beside it.",
@@ -154,7 +154,7 @@ export const collections: Collection[] = [
     slug: "solar-power-installations",
     division: "solar-renewable",
     title: "Solar power installations",
-    summary: "Panels on roofs, on frames above buildings and on the ground.",
+    summary: "Mounting solar panels on roofs, frames and open ground to generate power on site.",
     description: [
       "Solar panels go wherever they get good sun and can be fixed securely: clamped to a roof, raised on a steel frame above a roof slab, or mounted on a frame on open ground.",
       "These photographs show panels on an iron-sheet roof, panels on a frame above the roof slab of a building with a technician at work, and a long ground-mounted array on a braced steel frame.",
@@ -179,7 +179,7 @@ export const collections: Collection[] = [
     slug: "inverter-and-battery-systems",
     division: "power-electrical",
     title: "Inverter and battery systems",
-    summary: "Wall-mounted inverters and batteries for backup and solar storage.",
+    summary: "Installing inverters and batteries that keep power on through outages.",
     description: [
       "An inverter and battery system stores energy and supplies it when it is needed: during a power cut, or after dark where the batteries are charged from solar.",
       "These photographs show three installations, each with an inverter, one or two wall-mounted batteries, and switching and protection devices between them, with the cables run in trunking.",
@@ -204,7 +204,7 @@ export const collections: Collection[] = [
     slug: "pump-control-panel",
     division: "power-electrical",
     title: "Pump control panel",
-    summary: "A pump controller and isolator inside a steel enclosure.",
+    summary: "Housing the controller and isolator that start, stop and protect a pump.",
     description: [
       "Every pump needs something to start it, stop it and protect it. The controller does that work, and an isolator lets the supply be switched off safely for maintenance.",
       "This photograph shows the inside of a steel enclosure with a pump controller, an isolator switch and the cables between them.",
@@ -229,7 +229,7 @@ export const collections: Collection[] = [
     slug: "elevated-tank-towers",
     division: "water-infrastructure",
     title: "Elevated tank towers",
-    summary: "Steel towers that raise a storage tank so water flows by gravity.",
+    summary: "Building steel towers that raise storage tanks so water flows by gravity.",
     description: [
       "Raising a tank on a steel tower gives water the height it needs to flow to taps and buildings under gravity. The tower is built first, its platform is decked, and the tank is lifted on last.",
       "These photographs show a tower with its platform decked before the tank is placed, and a finished tower carrying a plastic tank, with a railed platform and an access ladder.",
@@ -254,7 +254,7 @@ export const collections: Collection[] = [
     slug: "multi-level-tank-structure",
     division: "water-infrastructure",
     title: "Multi-level tank structure",
-    summary: "Tanks on three levels of a concrete structure, with solar panels on the roof.",
+    summary: "Stacking storage tanks on a purpose-built structure where ground space is limited.",
     description: [
       "Where a site needs a lot of stored water in a small footprint, tanks can be stacked on the floors of a purpose-built structure.",
       "These photographs show one such structure from three angles: several large tanks on three levels of a concrete frame, solar panels on its roof, and ladders up with work under way on the upper levels.",
@@ -279,7 +279,7 @@ export const collections: Collection[] = [
     slug: "water-treatment-unit",
     division: "water-infrastructure",
     title: "Water treatment unit",
-    summary: "A frame-mounted treatment unit with filter vessels and a control cabinet.",
+    summary: "Bringing filtration and controls together on one frame to treat water for its intended use.",
     description: [
       "A treatment unit brings the stages of water treatment together on one frame, so that it can be delivered, connected and put to work as a single piece of equipment.",
       "These photographs show a unit on a steel frame: two tall filter vessels with control valves, cartridge filter housings, and a stainless-steel cabinet with pressure gauges, indicator lamps and switches.",

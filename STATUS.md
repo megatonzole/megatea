@@ -29,13 +29,14 @@ Merged to `main` on 24 December 2026 with the owner's approval. The owner confir
 ## Photographs, round 2: live
 Merged to `main` on 24 December 2026 with the owner's approval. 27 photographs, 5 clips.
 
-## Gallery revamp and wider layout: on branch `claude/gallery-revamp`, awaiting owner approval
-- Shared layout is now about 95% of the viewport on every page (`Container`).
-- `/gallery` is a tabbed, swipeable collection of 11 engineering activities; each opens a permanent page at `/gallery/[slug]`.
-- New shared `CardRail` (swipe, drag, trackpad, keyboard; no arrows or counters). The home page service carousel uses it too.
-- Rules recorded in `WEBSITE_DESIGN_SYSTEM.md` section 8b.
-- **Owner to confirm:** the written descriptions on the 11 collection pages (how the work is carried out, equipment, benefits). They are general descriptions, not records of specific jobs.
-- Not done from the owner's mockup: the phone bottom navigation bar (it would change every page; the brief said not to redesign other pages yet), and mockup cards whose pictures were not real photographs.
+## Gallery revamp and wider layout: live
+Merged to `main` on 24 December 2026 with the owner's approval.
+
+## Gallery to the approved mockup: on branch `claude/gallery-mockup`, awaiting owner approval
+- Icon tabs with green underline, exactly five complete cards per desktop row, uniform cards (category, title, description, chevron), remembered row position, breadcrumb on activity pages.
+- Phone bottom navigation bar on all public pages; it replaces the hamburger menu (shared navigation change).
+- Standards recorded in `WEBSITE_DESIGN_SYSTEM.md` section 8b and `UX_NAVIGATION_DOCTRINE.md` section 2a.
+- Owner to confirm the wording on the 11 activity pages. Not tested on real phones, Safari or Firefox.
 
 ## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
