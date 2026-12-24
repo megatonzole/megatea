@@ -23,11 +23,13 @@ Merged to `main` on 24 December 2026 with the owner's approval.
 ## Fuller pages and more models: live
 Merged to `main` on 24 December 2026 with the owner's approval. Wikimedia Commons refused this session's requests, so no internet photographs were added.
 
-## Owner's photographs and gallery: on branch `claude/site-photos`, awaiting owner approval
-The owner supplied photographs and clips by WhatsApp export on 24 December 2026.
-- **Used:** 25 photographs in `public/photos/` and 4 silent clips in `public/videos/`, catalogued with descriptions in `src/features/photos/photos.ts`. Shown on the home page, the division pages, 9 service pages and a new Gallery page (`/gallery`, in the main navigation). Each photograph belongs to one service. Only cropping and re-encoding were applied; nothing was generated or retouched.
-- **Held back, owner to decide:** two photographs of a water treatment unit (one shows another company's "sold and serviced by" plate); two clips and two photographs carrying a TikTok account watermark (the two photographs duplicate clean ones already used).
-- **Open:** owner to confirm the photographs are Megaton's own work and that the people shown agree to appear. Captions claim no client, place or date.
+## Owner's photographs and gallery: live
+Merged to `main` on 24 December 2026 with the owner's approval. The owner confirmed on the same day that all the photographs and clips are Megaton's own.
+
+## Photographs, round 2: on branch `claude/photos-round-2`, awaiting owner approval
+- Two water treatment photographs added, cropped so that a plate naming another company is not shown (owner's instruction; the full-frame original with the plate is not published).
+- One more clip added, cropped clear of a social-media watermark (owner confirmed it is Megaton's own). Its duplicate is not used.
+- Total: 27 photographs, 5 clips. Ten service pages now have photographs; the other seven show "Photographs coming soon" (owner's instruction).
 
 ## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.

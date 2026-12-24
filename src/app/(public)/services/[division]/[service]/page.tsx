@@ -137,7 +137,18 @@ export default async function ServicePage({ params }: Props) {
             </div>
           ) : null}
         </section>
-      ) : null}
+      ) : (
+        <section aria-labelledby="on-site" className="mt-14 rounded-card border border-dashed border-border bg-surface p-6">
+          <h2 id="on-site" className="text-2xl">Photographs coming soon</h2>
+          <p className="mt-2 text-text-muted">
+            We are adding photographs of this work.{" "}
+            <Link href="/gallery" className="font-bold text-primary underline-offset-4 hover:underline">
+              See the gallery
+            </Link>{" "}
+            for our other work in the meantime.
+          </p>
+        </section>
+      )}
 
       {systemId ? (
         <section aria-label="Interactive model" className="mt-14">

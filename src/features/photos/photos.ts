@@ -1,4 +1,4 @@
-// Photographs and clips supplied by the owner on 24 December 2026 (25 photographs, 4 clips).
+// Photographs and clips supplied by the owner on 24 December 2026 (27 photographs, 5 clips).
 // Captions describe only what can be seen: no client, place, date or size is
 // claimed. Each photograph belongs to one service, so service pages never repeat one.
 
@@ -241,6 +241,24 @@ export const photos: Photo[] = [
     caption: "A pump controller and an isolator switch inside a steel enclosure.",
     service: "electrical-engineering",
   },
+  {
+    id: "treatment-unit",
+    width: 1100,
+    height: 960,
+    alt: "A skid-mounted water treatment unit: two tall blue filter vessels, a stainless-steel control cabinet with gauges and switches, and two cartridge filter housings.",
+    title: "Water treatment unit",
+    caption: "A treatment unit on a steel frame: two filter vessels, cartridge filters, and a control cabinet with pressure gauges.",
+    service: "water-treatment-purification",
+  },
+  {
+    id: "filter-vessels",
+    width: 450,
+    height: 850,
+    alt: "Two tall blue filter vessels with control valves on top, joined by grey pipework.",
+    title: "Filter vessels",
+    caption: "The two filter vessels of the unit, each with its control valve and pipework on top.",
+    service: "water-treatment-purification",
+  },
 ];
 
 export const clips: Clip[] = [
@@ -256,6 +274,13 @@ export const clips: Clip[] = [
     title: "Rig and materials on site",
     caption: "A rig on site, with casing pipes and coils of pipe laid out ready.",
     service: "borehole-drilling-construction",
+    portrait: true,
+  },
+  {
+    id: "outlet-and-array",
+    title: "From the outlet to the array",
+    caption: "Water pouring from a borehole outlet, then a look across to the solar array beside it.",
+    service: "solar-water-pumping",
     portrait: true,
   },
   {
