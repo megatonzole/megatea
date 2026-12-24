@@ -5,7 +5,10 @@ import { BackIcon, CheckIcon, ForwardIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
+import { SystemExplorer } from "@/features/models/system-explorer";
+import { getSystem, systemForService } from "@/features/models/systems";
 import { getDivisions, getServices } from "@/features/services/catalogue";
+import { servicePath } from "@/features/services/paths";
 import { ServiceCard } from "@/features/services/service-card";
 import { headingText } from "@/lib/heading";
 
@@ -25,7 +28,8 @@ async function resolve(params: Props["params"]) {
   const division = divisions.find((d) => d.slug === divisionSlug);
   if (!service || !division || service.division !== division.slug) return null;
   const related = services.filter((s) => s.division === division.slug && s.slug !== service.slug);
-  return { service, division, related };
+  const links = Object.fromEntries(services.map((s) => [s.slug, { title: headingText(s.title), href: servicePath(s) }]));
+  return { service, division, related, links };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -36,7 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const found = await resolve(params);
   if (!found) notFound();
-  const { service, division, related } = found;
+  const { service, division, related, links } = found;
+  const systemId = systemForService[service.slug];
+  // A part never links to the page the visitor is already on.
+  const { [service.slug]: _current, ...otherLinks } = links;
+  void _current;
 
   return (
     <Container className="py-8">
@@ -102,6 +110,12 @@ export default async function ServicePage({ params }: Props) {
           </section>
         </div>
       </div>
+
+      {systemId ? (
+        <section aria-label="Interactive model" className="mt-14">
+          <SystemExplorer system={getSystem(systemId)} links={otherLinks} />
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section aria-labelledby="related" className="mt-14">

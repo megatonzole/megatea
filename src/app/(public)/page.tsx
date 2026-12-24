@@ -22,6 +22,7 @@ import {
 } from "@/features/home/content";
 import { ServiceCarousel } from "@/features/home/service-carousel";
 import { Tilt } from "@/features/home/tilt";
+import { SystemsShowcase } from "@/features/models/systems-showcase";
 import { getDivisions, getServices } from "@/features/services/catalogue";
 import { servicePath } from "@/features/services/paths";
 import { company } from "@/lib/company";
@@ -50,6 +51,9 @@ export default async function HomePage() {
   const [content, divisions, services] = await Promise.all([getContent(), getDivisions(), getServices()]);
   const inDivision = (slug: string) => services.filter((s) => s.division === slug);
   const divisionLabels = Object.fromEntries(divisions.map((d) => [d.slug, d.label]));
+  const serviceLinks = Object.fromEntries(
+    services.map((s) => [s.slug, { title: headingText(s.title), href: servicePath(s) }]),
+  );
 
   const facts = [
     { value: divisions.length, label: "engineering divisions", tilt: { "--tile-rx": "8deg", "--tile-ry": "-14deg" } },
@@ -60,7 +64,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-linear-to-br from-navy via-navy to-wave-deep pb-28 pt-14 text-white sm:pt-20">
+      <section className="relative overflow-hidden bg-navy pb-28 pt-14 text-white sm:pt-20">
         <Container className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
           <div>
             <p className="font-bold text-lime">{company.name}</p>
@@ -85,7 +89,7 @@ export default async function HomePage() {
               <li
                 key={fact.label}
                 style={{ ...(fact.tilt as React.CSSProperties), animationDelay: `${index * -2.3}s` }}
-                className={`tile-3d rounded-card border border-white/25 bg-white/10 p-4 shadow-[0_24px_50px_rgb(0_0_0/0.35)] backdrop-blur-sm lg:flex lg:items-center lg:gap-5 lg:p-6 ${
+                className={`tile-3d rounded-card border-l-4 border-lime bg-footer-navy p-4 shadow-[0_18px_40px_rgb(0_0_0/0.35)] lg:flex lg:items-center lg:gap-5 lg:p-6 ${
                   index === 1 ? "lg:ml-12" : index === 2 ? "lg:ml-4" : ""
                 }`}
               >
@@ -176,6 +180,19 @@ export default async function HomePage() {
         </section>
       </Container>
 
+      {/* Interactive engineering models */}
+      <Container className="py-12">
+        <section aria-labelledby="systems">
+          <h2 id="systems" className={sectionTitle}>See how the systems work</h2>
+          <p className={sectionLead}>
+            Explore a borehole, a pumping system, a solar power system and a water treatment plant, part by part.
+          </p>
+          <div className="mt-8">
+            <SystemsShowcase links={serviceLinks} />
+          </div>
+        </section>
+      </Container>
+
       {/* Every service, swipeable */}
       <section aria-labelledby="every-service" className="overflow-hidden bg-aqua-50 py-14">
         <Container>
@@ -223,7 +240,7 @@ export default async function HomePage() {
       </Container>
 
       {/* How we work */}
-      <section aria-labelledby="approach" className="relative overflow-hidden bg-linear-to-br from-navy to-wave-deep py-16 text-white">
+      <section aria-labelledby="approach" className="bg-navy py-16 text-white">
         <Container>
           <h2 id="approach" className={`${sectionTitle} text-white`}>How we work</h2>
           <p className="mt-3 max-w-2xl text-lg text-white/85">
@@ -231,7 +248,7 @@ export default async function HomePage() {
           </p>
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((step, index) => (
-              <li key={step.title} className="reveal rounded-card border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
+              <li key={step.title} className="reveal rounded-card border-t-4 border-lime bg-footer-navy p-6">
                 <span aria-hidden className="font-heading text-5xl font-bold text-lime tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -332,7 +349,7 @@ export default async function HomePage() {
 
       {/* Closing call to action */}
       <Container className="py-14">
-        <section aria-labelledby="start" className="reveal rounded-card bg-linear-to-br from-primary to-navy p-8 text-center text-white shadow-[0_20px_50px_rgb(11_38_59/0.3)] sm:p-14">
+        <section aria-labelledby="start" className="reveal rounded-card bg-navy p-8 text-center text-white shadow-[0_20px_50px_rgb(11_38_59/0.3)] sm:p-14">
           <h2 id="start" className="text-3xl text-balance text-white sm:text-5xl">Tell us about your site</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
             Share your location and what you need. We will follow up to discuss the next step.

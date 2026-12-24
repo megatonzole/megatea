@@ -78,9 +78,22 @@ Transitions 150–250ms, disabled under reduced-motion.
 
 **Decorative motion (owner request, 24 December 2026):** the home page uses depth and movement to engage visitors: sections rise into view on scroll, cards tilt towards the mouse, the service carousel turns cards as they pass (coverflow), the hero tiles float and the waves drift. Rules: motion is decoration only and never carries information; all content is readable with it off; everything is disabled under reduced-motion; scroll effects use CSS only and simply do not run in browsers without support; tilt applies to mouse pointers only. Styles live in `src/app/globals.css` (`.reveal`, `.coverflow`, `.tilt`, `.tile-3d`, `.wave-drift`). WCAG 2.2 AA: keyboard access, visible focus, landmarks, accessible names, zoom never disabled.
 
+## 8a. 3D engineering models (owner brief, 24 December 2026)
+The site is selectively 3D: models appear only where they explain something. There are four (borehole, pumping system, solar power system, water treatment), shown on the home page and on the matching service pages.
+
+- **Purpose first:** every model has numbered parts. Each part has a plain-text explanation in the page and, where relevant, a link to its service page. No model is decoration.
+- **Text is the source of truth:** all explanations are ordinary page text, readable and indexable with no 3D. Explanations follow the business profile; they state no prices, performance figures or completed projects.
+- **Built in code:** models are made of simple shapes in brand colours. No downloaded model files, no photographs, no AI imagery. They are schematic and not to scale.
+- **Loaded late:** the 3D code downloads only when a model is about to scroll into view, and draws only while on screen.
+- **Lightweight alternative:** a simple numbered drawing is shown instead on low-powered devices, when data saving is on, and where 3D graphics are unavailable. Low-powered devices can opt in to the 3D model.
+- **Input:** drag to turn with a mouse; turn buttons work with keyboard and touch. On touch screens a finger on the model scrolls the page. The mouse wheel always scrolls the page. Parts are selected from the list (keyboard accessible) or by clicking the model.
+- **Reduced motion:** no automatic turning and no camera easing.
+- **Restraint:** flat brand colours; no gradients or glass effects on bands and cards; one model on screen at a time.
+
 ## 9. Change log
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-23 | First draft from the corporate design system, the brief and three approved mockups. |
 | 0.2 | 2026-12-23 | Owner approved the plan; logo and favicon supplied; phase 1 built without photographs. |
 | 0.3 | 24 December 2026 | White sticky header; decorative motion rules; content-rich home page |
+| 0.4 | 24 December 2026 | 3D engineering models; gradients and glass effects removed from the home page |

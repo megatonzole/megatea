@@ -77,6 +77,9 @@ Each phase ends with a preview deployment for approval before it reaches product
 - **Audit:** database triggers record changes to profiles, customers, enquiries, services and site wording.
 - **Folders:** `src/app/admin/*` (pages), `src/app/sign-in`, `src/features/admin` (actions and dashboard components), `src/features/auth`, `src/features/content`.
 
+## 7b. Interactive models
+`src/features/models`: `systems.ts` (explanations, plain data), `scenes.ts` (models built from shapes), `model-canvas.tsx` (the 3D view), `schematic.tsx` (lightweight drawing), `system-explorer.tsx` (figure plus parts list), `systems-showcase.tsx` (home page tabs). One new dependency, `three` (no React wrapper, to keep the download small). It is imported only by `model-canvas.tsx` and `scenes.ts`, which load on demand, so pages without a visible model never download it.
+
 ## 8. Open decisions and risks
 1. **Test versus production data.** There is one Supabase project. Preview deployments would read and write the production database. Options: Supabase branching or a second project for previews. Needs a decision before phase 2.
 2. **Payments.** "Invoices and payments" is planned as records of payments received. Taking payments online needs an approved provider and is not included.
@@ -95,3 +98,4 @@ Lint, typecheck and build run on every push. Unit tests for validation and busin
 | 0.1 | 2026-12-23 | First proposal. |
 | 0.2 | 2026-12-23 | Phases approved; phase 1 built. Service content kept in code for phase 1. |
 | 0.3 | 24 December 2026 | Phase 2 administration core described |
+| 0.4 | 24 December 2026 | Interactive 3D models and the `three` dependency |
