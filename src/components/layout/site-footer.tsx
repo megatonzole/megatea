@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { divisions } from "@/features/services/catalogue";
+import { getDivisions } from "@/features/services/catalogue";
 import { company } from "@/lib/company";
 
 // The horizontal water wave is the site's signature footer and appears on every page.
-export function SiteFooter() {
+export async function SiteFooter() {
+  const divisions = await getDivisions();
   return (
     <footer className="mt-16">
       <svg
@@ -62,6 +63,9 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/request/site-assessment" className="inline-flex min-h-9 items-center underline-offset-4 hover:underline">Request a site assessment</Link>
+              </li>
+              <li>
+                <Link href="/sign-in" className="inline-flex min-h-9 items-center underline-offset-4 hover:underline">Staff sign-in</Link>
               </li>
             </ul>
           </nav>

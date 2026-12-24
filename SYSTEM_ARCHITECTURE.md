@@ -68,6 +68,15 @@ Presentation, domain logic and data access stay separate. A feature folder owns 
 
 Each phase ends with a preview deployment for approval before it reaches production. Phases 2–5 are proposed extensions whose scope must be confirmed before they start.
 
+## 7a. Phase 2 as built (administration core)
+- **Sign-in:** Supabase Auth, email and password. No public sign-up; administrators create accounts. `src/proxy.ts` refreshes the session on `/admin` and `/sign-in` only.
+- **Authorisation, three layers:** every dashboard page and server action calls `requireStaff()` or `requireAdmin()` (`src/lib/auth.ts`); the dashboard acts as the signed-in user, so Row Level Security applies to everything it reads and writes; the navigation hides what a role cannot use.
+- **Privileged key:** `SUPABASE_SECRET_KEY` is used in one place, `src/lib/supabase/admin.ts`, only to create accounts and set passwords, and only after `requireAdmin()`.
+- **Content:** services, divisions and site wording are read as a visitor (`src/lib/supabase/public.ts`) inside cached functions tagged `catalogue` and `content`; saving in the dashboard calls `updateTag`, so the website shows the change at once.
+- **Scope control:** `src/lib/scope-control.ts` refuses wording that mentions the excluded business areas.
+- **Audit:** database triggers record changes to profiles, customers, enquiries, services and site wording.
+- **Folders:** `src/app/admin/*` (pages), `src/app/sign-in`, `src/features/admin` (actions and dashboard components), `src/features/auth`, `src/features/content`.
+
 ## 8. Open decisions and risks
 1. **Test versus production data.** There is one Supabase project. Preview deployments would read and write the production database. Options: Supabase branching or a second project for previews. Needs a decision before phase 2.
 2. **Payments.** "Invoices and payments" is planned as records of payments received. Taking payments online needs an approved provider and is not included.
@@ -85,3 +94,4 @@ Lint, typecheck and build run on every push. Unit tests for validation and busin
 |---|---|---|
 | 0.1 | 2026-12-23 | First proposal. |
 | 0.2 | 2026-12-23 | Phases approved; phase 1 built. Service content kept in code for phase 1. |
+| 0.3 | 24 December 2026 | Phase 2 administration core described |

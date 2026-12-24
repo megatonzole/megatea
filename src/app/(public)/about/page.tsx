@@ -3,13 +3,15 @@ import { ForwardIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
+import { getContent } from "@/features/content/content";
 
 export const metadata: Metadata = {
   title: "About us",
   description: "About Megaton Water & Energy Solutions Ltd.",
 };
 
-// Wording from MEGATON_BUSINESS_PROFILE.md sections 3, 7 and 13.
+// Values and customer segments from MEGATON_BUSINESS_PROFILE.md sections 3 and 7.
+// The paragraphs, vision and mission are edited in the dashboard.
 const values = [
   "Integrity",
   "Safety",
@@ -35,38 +37,26 @@ const customers = [
   "Religious institutions",
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const content = await getContent();
+
   return (
     <Container className="py-10">
       <PageHeading title="About us" />
 
       <div className="mx-auto mt-8 max-w-3xl space-y-4 text-lg text-pretty">
-        <p>
-          Megaton Water and Energy Solutions Ltd provides integrated water and energy engineering solutions, with a
-          focus on borehole drilling, water pump installations, water treatment, solar power, energy storage and
-          related infrastructure.
-        </p>
-        <p>
-          Our approach is to support customers from initial assessment and system design through installation,
-          commissioning and ongoing technical support, delivering practical solutions for homes, businesses,
-          institutions and communities.
-        </p>
+        <p>{content["about.intro_1"]}</p>
+        <p>{content["about.intro_2"]}</p>
       </div>
 
       <div className="mt-12 grid gap-4 md:grid-cols-2">
         <section aria-labelledby="vision" className="rounded-card bg-surface p-6">
           <h2 id="vision" className="text-2xl">Vision</h2>
-          <p className="mt-2">
-            To become a trusted provider of reliable, sustainable water and energy engineering solutions in Kenya and
-            East Africa.
-          </p>
+          <p className="mt-2">{content["about.vision"]}</p>
         </section>
         <section aria-labelledby="mission" className="rounded-card bg-surface p-6">
           <h2 id="mission" className="text-2xl">Mission</h2>
-          <p className="mt-2">
-            To deliver practical, safe and efficient water and energy systems through sound engineering, quality
-            equipment, responsible installation and dependable technical support.
-          </p>
+          <p className="mt-2">{content["about.mission"]}</p>
         </section>
       </div>
 

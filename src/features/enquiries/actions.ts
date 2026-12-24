@@ -1,5 +1,7 @@
 "use server";
 
+import { getServices } from "@/features/services/catalogue";
+import { supabasePublishableKey, supabaseUrl } from "@/lib/supabase/env";
 import { type EnquiryErrors, type EnquiryType, enquiryTypes, validateEnquiry } from "./validation";
 
 export type EnquiryState =
@@ -19,17 +21,13 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
   const type = String(formData.get("type")) as EnquiryType;
   if (!enquiryTypes.includes(type)) return { status: "failed", values };
 
-  const result = validateEnquiry(type, values);
+  const slugs = (await getServices()).map((service) => service.slug);
+  const result = validateEnquiry(type, values, slugs);
   if (!result.ok) return { status: "invalid", errors: result.errors, values };
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) {
-    console.error("Enquiry not stored: Supabase environment variables are missing.");
-    return { status: "failed", values };
-  }
-
   try {
+    const url = supabaseUrl();
+    const key = supabasePublishableKey();
     const response = await fetch(`${url}/rest/v1/enquiries`, {
       method: "POST",
       headers: {

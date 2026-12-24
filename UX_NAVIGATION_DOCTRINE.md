@@ -56,6 +56,20 @@ Quotation and site-assessment requests share one short form of six fields (servi
 ## 6. Portal and administration
 One sign-in for everyone; the role decides where it lands. Customers see only their own records. Staff see the admin sidebar. Statuses are always text plus icon. Lists open a record with a chevron; destructive actions ask for confirmation and are logged.
 
+### 6a. Dashboard as built (phase 2)
+| Address | Purpose | Who |
+|---|---|---|
+| `/sign-in` | Staff sign-in | Anyone |
+| `/admin` | Counts and open enquiries | Staff |
+| `/admin/enquiries`, `/admin/enquiries/[id]` | Inbox and one enquiry | Staff |
+| `/admin/customers`, `/new`, `/[id]` | Customer list, add, view and edit | Staff |
+| `/admin/services`, `/[id]` | Service list and edit | Administrator |
+| `/admin/content` | Home and about wording | Administrator |
+| `/admin/users`, `/[id]` | Staff accounts | Administrator |
+| `/admin/account` | Change own password | Staff |
+
+Side navigation on desktop, a scrolling row on mobile. Search, status filter and page number live in the address, so Back, reload and shared links keep them. Detail pages have a Back link to their list. Times are shown in East Africa Time.
+
 ## 7. Empty and unverified content
 - Projects: until the owner supplies verified projects with permission to publish, the Projects page is left out of navigation.
 - Service photos: no approved photo means no photo.
@@ -66,3 +80,4 @@ One sign-in for everyone; the role decides where it lands. Customers see only th
 |---|---|---|
 | 0.1 | 2026-12-23 | First draft. |
 | 0.2 | 2026-12-23 | Approved. Navigation and request form updated to match phase 1 as built. |
+| 0.3 | 24 December 2026 | Dashboard addresses added |

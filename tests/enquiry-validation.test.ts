@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { validateEnquiry } from "@/features/enquiries/validation";
 
+const slugs = ["solar-power-systems"];
+
 const valid = {
   service: "solar-power-systems",
   fullName: "  Jane   Wanjiru ",
@@ -12,7 +14,7 @@ const valid = {
 
 describe("enquiry validation", () => {
   it("accepts a complete request and tidies the text", () => {
-    const result = validateEnquiry("quotation", valid);
+    const result = validateEnquiry("quotation", valid, slugs);
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.data.fullName).toBe("Jane Wanjiru");
@@ -22,7 +24,7 @@ describe("enquiry validation", () => {
   });
 
   it("accepts a request with no service chosen", () => {
-    const result = validateEnquiry("site_assessment", { ...valid, service: "" });
+    const result = validateEnquiry("site_assessment", { ...valid, service: "" }, slugs);
     expect(result.ok && result.data.serviceSlug).toBeNull();
   });
 
@@ -33,13 +35,13 @@ describe("enquiry validation", () => {
       phone: "call me",
       email: "not-an-email",
       details: "help",
-    });
+    }, slugs);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(Object.keys(result.errors).sort()).toEqual(["details", "email", "phone", "service"]);
   });
 
   it("requires name and location", () => {
-    const result = validateEnquiry("quotation", { ...valid, fullName: "", location: "" });
+    const result = validateEnquiry("quotation", { ...valid, fullName: "", location: "" }, slugs);
     expect(!result.ok && Object.keys(result.errors).sort()).toEqual(["fullName", "location"]);
   });
 });

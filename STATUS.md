@@ -11,6 +11,24 @@ The owner approved the plan on 23 December 2026. Phase 1, the public website, is
 - Text-led service cards and pages; no photographs.
 - Unit tests for the catalogue and form validation; lint, typecheck, tests and build on every push.
 
+## Phase 2 (administration core): code written, waiting on the database
+Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.
+
+Written:
+- Staff sign-in at `/sign-in`; dashboard at `/admin` with enquiries (search, status filter, notes, status changes, link or create customer), customers (search, add, edit, enquiry history), services (edit wording, show or hide), website content (home and about wording), users (add, role, deactivate, set password) and password change.
+- Services, divisions and the home and about wording now come from the database, so dashboard edits appear on the website when saved.
+- Staff see enquiries and customers. Only administrators see services, website content and users. The database enforces the same rules.
+- Wording that mentions irrigation, swimming pools or wastewater and sanitation is refused (business profile section 6).
+
+Checked so far: lint, typecheck and unit tests pass. The migration was run on a throwaway local database and the access rules were tested there as visitor, staff, deactivated user and administrator.
+
+**Not yet done, so the branch does not build or run yet:**
+1. Apply migration `20261224000000_admin_core` to the Megaton database (needs the owner's approval).
+2. Add the server-only `SUPABASE_SECRET_KEY` to Vercel (used only to create staff accounts and set passwords).
+3. Turn off public sign-ups in Supabase.
+4. Create the first administrator.
+5. Full build, browser tests of every dashboard flow, preview, owner approval, then merge.
+
 ## Tested (23 December 2026, local production build)
 - All pages at 320, 390, 768 and 1440px: load, no sideways overflow.
 - Search, empty search result, division filtering, mobile menu, skip link.

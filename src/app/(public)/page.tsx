@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ForwardIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { divisions, servicesIn } from "@/features/services/catalogue";
+import { getContent } from "@/features/content/content";
+import { getDivisions, getServices } from "@/features/services/catalogue";
 import { headingText } from "@/lib/heading";
 
 // Customer-facing stages of the delivery lifecycle (business profile section 8).
@@ -15,16 +16,18 @@ const steps = [
   { title: "Support", text: "We track service history and respond to faults and support requests." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [content, divisions, services] = await Promise.all([getContent(), getDivisions(), getServices()]);
+  const countIn = (slug: string) => services.filter((s) => s.division === slug).length;
+
   return (
     <>
       <Container className="py-12 text-center sm:py-16">
         <h1 className="mx-auto max-w-4xl text-4xl text-balance sm:text-5xl">
-          Integrated water and energy engineering solutions
+          {headingText(content["home.heading"])}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-pretty">
-          Borehole drilling, water pump installations, water treatment, solar power, energy storage and related
-          infrastructure for homes, businesses, institutions and communities.
+          {content["home.lead"]}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/request/quotation">
@@ -50,7 +53,7 @@ export default function HomePage() {
                     <span className="block font-heading text-xl font-bold">{headingText(division.title)}</span>
                     <span className="mt-1 block text-text-muted">{division.summary}</span>
                     <span className="mt-3 block text-sm font-bold text-primary tabular-nums">
-                      {servicesIn(division.slug).length} services
+                      {countIn(division.slug)} services
                     </span>
                   </span>
                   <ForwardIcon size={24} aria-hidden className="mt-0.5 shrink-0 text-primary" />

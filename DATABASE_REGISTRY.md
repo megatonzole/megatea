@@ -39,16 +39,30 @@ Security: Row Level Security on. Visitors (`anon`, `authenticated`) may insert t
 6. Issued quotations and invoices are immutable; corrections are new records that reference the original.
 7. Personal data is collected only where a workflow needs it.
 
+## 1a. Phase 2 tables (migration `20261224000000_admin_core`)
+
+**State: written and tested on a local scratch database. Not yet applied to the Megaton database.** Update this line when it is applied.
+
+Every table has Row Level Security on. "Staff" means a signed-in user whose profile is active; "administrator" is staff with the administrator role. Visitors are anonymous.
+
+| Table | Purpose | Visitors | Staff | Administrator |
+|---|---|---|---|---|
+| `profiles` | One row per signed-in user: email, name, role (`administrator` or `staff`), active flag. Created automatically when a user is added | None | Read | Read; change role and active |
+| `customers` | Customer records: name, organisation, phone, email, location, notes, who created it | None | Read, add, edit | Same as staff |
+| `enquiries` (extended) | Gains `customer_id` and `updated_at` | Insert only (unchanged) | Read; change status and customer link only | Same as staff |
+| `enquiry_notes` | Internal notes on an enquiry, with author | None | Read; add own notes | Same as staff |
+| `divisions` | The five divisions: slug, label, title, summary, order | Read | Read | Read |
+| `services` | The 17 services: catalogue ID, slug, division, title, summary, overview, scope, suitable for, note, published flag, order | Read published only | Read all | Edit wording and published flag |
+| `site_content` | Editable website wording, one row per block (6 blocks) | Read | Read | Edit the wording |
+| `audit_log` | Who changed what and when (old and new row), written by triggers on `profiles`, `customers`, `enquiries`, `services`, `site_content` | None | None | Read |
+
+Nothing can be deleted through the application. Catalogue IDs, slugs and divisions of services are fixed; changing them needs a migration.
+
 ## 3. Proposed tables (not created, except where noted)
 | Table | Purpose | Phase |
 |---|---|---|
-| `divisions` | The five business divisions (in code during phase 1) | 2 |
-| `services` | The 17 services: catalogue ID, division, title, summary, overview, scope of work, suitable for, publication status (in code during phase 1) | 2 |
 | `media` | Photographs with source, licence and permission | When photographs are supplied |
 | `enquiries` | Created. See section 1 | 1 |
-| `profiles` | One row per signed-in user, with role | 2 |
-| `customers` | Customer records, linked to a profile when the customer has an account | 2 |
-| `audit_log` | Actor, time, action and reason for sensitive changes | 2 |
 | `notifications` | Messages shown in the portal | 3 |
 | `site_assessments` | Scheduled assessments and their findings | 4 |
 | `quotations`, `quotation_items` | Quotations and bills of quantities | 4 |
@@ -62,3 +76,4 @@ Column-level detail is written when each phase is approved, not before.
 |---|---|---|
 | 0.1 | 2026-12-23 | Recorded the empty starting state and the proposed tables. |
 | 0.2 | 2026-12-23 | Created `enquiries` with insert-only public access. |
+| 0.3 | 24 December 2026 | Phase 2 tables documented (migration written, awaiting approval to apply). First migration file renamed to match the version recorded in the database |

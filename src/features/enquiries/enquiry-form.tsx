@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useRef } from "react";
 import { ErrorIcon, ProcessingIcon, SuccessIcon } from "@/components/icons";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
-import { divisions, getService, servicesIn } from "@/features/services/catalogue";
+import type { Division, Service } from "@/features/services/paths";
 import { company } from "@/lib/company";
 import { type EnquiryState, submitEnquiry } from "./actions";
 import type { EnquiryField, EnquiryType } from "./validation";
@@ -41,7 +41,15 @@ function Field({
   );
 }
 
-export function EnquiryForm({ type }: { type: EnquiryType }) {
+export function EnquiryForm({
+  type,
+  divisions,
+  services,
+}: {
+  type: EnquiryType;
+  divisions: Division[];
+  services: Service[];
+}) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle" });
   const requested = useSearchParams().get("service") ?? "";
   const statusRef = useRef<HTMLDivElement>(null);
@@ -68,7 +76,7 @@ export function EnquiryForm({ type }: { type: EnquiryType }) {
 
   const values = state.status === "idle" ? null : state.values;
   const errors = state.status === "invalid" ? state.errors : {};
-  const selected = values?.service ?? (getService(requested) ? requested : "");
+  const selected = values?.service ?? (services.some((s) => s.slug === requested) ? requested : "");
   const describe = (name: EnquiryField) => (errors[name] ? { "aria-invalid": true, "aria-describedby": `${name}-error` } : {});
 
   return (
@@ -95,7 +103,9 @@ export function EnquiryForm({ type }: { type: EnquiryType }) {
           <option value="">Not sure yet</option>
           {divisions.map((division) => (
             <optgroup key={division.slug} label={division.title}>
-              {servicesIn(division.slug).map((service) => (
+              {services
+                .filter((service) => service.division === division.slug)
+                .map((service) => (
                 <option key={service.slug} value={service.slug}>
                   {service.title}
                 </option>

@@ -5,22 +5,24 @@ import { BackIcon, CheckIcon, ForwardIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
-import { getDivision, getService, services, servicesIn } from "@/features/services/catalogue";
+import { getDivisions, getServices } from "@/features/services/catalogue";
 import { ServiceCard } from "@/features/services/service-card";
 import { headingText } from "@/lib/heading";
 
 type Props = PageProps<"/services/[division]/[service]">;
 
-export function generateStaticParams() {
-  return services.map((service) => ({ division: service.division, service: service.slug }));
+export async function generateStaticParams() {
+  return (await getServices()).map((service) => ({ division: service.division, service: service.slug }));
 }
 
 async function resolve(params: Props["params"]) {
   const { division: divisionSlug, service: serviceSlug } = await params;
-  const service = getService(serviceSlug);
-  const division = getDivision(divisionSlug);
+  const [divisions, services] = await Promise.all([getDivisions(), getServices()]);
+  const service = services.find((s) => s.slug === serviceSlug);
+  const division = divisions.find((d) => d.slug === divisionSlug);
   if (!service || !division || service.division !== division.slug) return null;
-  return { service, division };
+  const related = services.filter((s) => s.division === division.slug && s.slug !== service.slug);
+  return { service, division, related };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -31,8 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const found = await resolve(params);
   if (!found) notFound();
-  const { service, division } = found;
-  const related = servicesIn(division.slug).filter((s) => s.slug !== service.slug);
+  const { service, division, related } = found;
 
   return (
     <Container className="py-8">
@@ -66,7 +67,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
         <div>
-          {service.suitableFor ? (
+          {service.suitableFor.length > 0 ? (
             <section aria-labelledby="suitable">
               <h2 id="suitable" className="text-2xl">Suitable for</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -81,7 +82,7 @@ export default async function ServicePage({ params }: Props) {
 
           <section
             aria-labelledby="next-step"
-            className={`rounded-card bg-surface p-6 ${service.suitableFor ? "mt-8" : ""}`}
+            className={`rounded-card bg-surface p-6 ${service.suitableFor.length > 0 ? "mt-8" : ""}`}
           >
             <h2 id="next-step" className="text-2xl">Discuss your project</h2>
             <p className="mt-2 text-text-muted">

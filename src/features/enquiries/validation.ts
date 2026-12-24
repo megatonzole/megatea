@@ -1,5 +1,3 @@
-import { getService } from "@/features/services/catalogue";
-
 export const enquiryTypes = ["quotation", "site_assessment"] as const;
 export type EnquiryType = (typeof enquiryTypes)[number];
 
@@ -24,11 +22,12 @@ function text(value: unknown): string {
 export function validateEnquiry(
   type: EnquiryType,
   raw: Record<string, unknown>,
+  serviceSlugs: readonly string[],
 ): { ok: true; data: EnquiryInput } | { ok: false; errors: EnquiryErrors } {
   const errors: EnquiryErrors = {};
 
   const serviceSlug = text(raw.service);
-  if (serviceSlug && !getService(serviceSlug)) errors.service = "Choose a service from the list.";
+  if (serviceSlug && !serviceSlugs.includes(serviceSlug)) errors.service = "Choose a service from the list.";
 
   const fullName = text(raw.fullName);
   if (fullName.length < 2) errors.fullName = "Enter your name.";

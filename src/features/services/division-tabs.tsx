@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { divisions } from "./catalogue";
+import type { Division } from "./catalogue";
 
 // Each choice is a real page with its own address, so Back and shared links work.
-export function DivisionTabs({ current }: { current?: string }) {
+export function DivisionTabs({ divisions, current }: { divisions: Division[]; current?: string }) {
   const tabs = [{ href: "/services", label: "All services", active: !current }].concat(
     divisions.map((d) => ({ href: `/services/${d.slug}`, label: d.label, active: d.slug === current })),
   );

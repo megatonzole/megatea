@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SearchIcon } from "@/components/icons";
-import type { Service } from "./catalogue";
+import type { Service } from "./paths";
 import { ServiceCard } from "./service-card";
 
 function matches(service: Service, query: string) {
