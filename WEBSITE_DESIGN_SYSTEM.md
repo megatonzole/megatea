@@ -117,6 +117,12 @@ These apply to every page from now on.
 - Switching tabs replaces the cards in place, with no page reload.
 - The selected tab is kept in the page address (`?category=`), so it can be shared and is restored on return.
 
+**One component** (`components/ui/category-rail.tsx`)
+- The Gallery and the Services page both use it, so tabs, cards and behaviour cannot drift apart. Any later page with categorised cards uses it too.
+- A card with no photograph yet shows its category's outline icon on navy in the same 4:3 frame. Stock or generated pictures are never used to fill the gap.
+- A search box above the tabs is optional (Services has one). The search is kept in the address (`?q=`) alongside the category.
+- Under a selected category, one text link may lead to that category's own page.
+
 **Navigation bars**
 - Tablet and desktop: the top bar. Phones: a fixed bottom bar with the same four destinations (Home, Services, Gallery, About us), each with an icon and a label. There is no hamburger menu.
 - The call button stays in the header on every size.
@@ -137,3 +143,4 @@ These apply to every page from now on.
 | 0.6 | 24 December 2026 | Owner-supplied photographs: stored in `public/photos`, shown through `PhotoGrid` (4:5 tiles, larger view with description and service link) and the Gallery page. Real photographs only, cropped at most; captions describe what is visible and claim nothing else |
 | 0.7 | 24 December 2026 | Section 8b: near full-width layout, the shared card rail, category tabs and gallery collection pages |
 | 0.8 | 24 December 2026 | Gallery mockup approved by the owner: icon tabs, five complete cards on desktop, card anatomy, remembered positions, phone bottom bar |
+| 0.9 | 25 December 2026 | Services page moved onto the shared category tabs and card row |

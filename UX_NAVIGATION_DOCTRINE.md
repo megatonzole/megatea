@@ -15,7 +15,7 @@ Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 ar
 | Page | Address | Primary action |
 |---|---|---|
 | Home | `/` | Request a quotation |
-| Engineering services | `/services` | Open a service |
+| Engineering services | `/services` (category in `?category=`, search in `?q=`) | Open a service |
 | Division | `/services/[division]` | Open a service |
 | Service | `/services/[division]/[service]` | Request a quotation |
 | Projects | `/projects` | Open a project |
@@ -31,7 +31,7 @@ Rules for how people move through the system. `ALL_SYSTEMS.md` sections 5–8 ar
 Navigation as built: Home, Services, Gallery, About us, and Call 0708 402 367. On tablet and desktop these are a top bar; on phones the four destinations are a fixed bottom bar and the call button stays in the header. Projects joins when verified projects exist; a link is never shown before its page exists. Contact details live in the footer and on the request pages, so there is no separate Contact tab.
 
 ## 2a. The unified journey (owner brief, 24 December 2026)
-Gallery → Category → Engineering activity → Related service → Enquiry. The rules below are permanent and apply to every later page.
+Gallery → Category → Engineering activity → Related service → Enquiry, and Services → Category → Service → Enquiry. The rules below are permanent and apply to every later page.
 
 1. **Each step is a page with its own address.** No step lives in a popup. Enlarging a photograph is the one overlay allowed, because it does not move the visitor along the journey.
 2. **Each page links to the next step and back to the previous one.** An activity page shows a breadcrumb (Gallery, its category, the activity), its related services and an enquiry action. A service page offers a quotation and a site assessment.

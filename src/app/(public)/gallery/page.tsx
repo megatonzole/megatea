@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
 import { collections } from "@/features/gallery/collections";
-import { GalleryBrowser } from "@/features/gallery/gallery-browser";
+import { CategoryRail } from "@/components/ui/category-rail";
 import { photos } from "@/features/photos/photos";
 import { CallToAction } from "@/features/sections/sections";
 import { getDivisions } from "@/features/services/catalogue";
@@ -24,12 +24,12 @@ export default async function GalleryPage() {
         const cover = photos.find((p) => p.id === c.photos[0]);
         return {
           slug: c.slug,
-          division: c.division,
-          divisionLabel: division.label,
+          href: `/gallery/${c.slug}`,
+          category: c.division,
+          categoryLabel: division.label,
           title: c.title,
           summary: c.summary,
-          cover: c.photos[0],
-          coverAlt: cover?.alt ?? "",
+          image: { id: c.photos[0], alt: cover?.alt ?? "" },
         };
       }),
   );
@@ -39,7 +39,7 @@ export default async function GalleryPage() {
       <PageHeading title="Gallery" lead="Explore the engineering processes behind reliable water and energy systems." />
       <div className="mt-8">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface" />}>
-          <GalleryBrowser cards={cards} categories={categories} />
+          <CategoryRail path="/gallery" name="gallery" allLabel="All work" cards={cards} categories={categories} />
         </Suspense>
       </div>
       <div className="mt-14">

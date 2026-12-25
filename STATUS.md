@@ -32,11 +32,13 @@ Merged to `main` on 24 December 2026 with the owner's approval. 27 photographs, 
 ## Gallery revamp and wider layout: live
 Merged to `main` on 24 December 2026 with the owner's approval.
 
-## Gallery to the approved mockup: on branch `claude/gallery-mockup`, awaiting owner approval
-- Icon tabs with green underline, exactly five complete cards per desktop row, uniform cards (category, title, description, chevron), remembered row position, breadcrumb on activity pages.
-- Phone bottom navigation bar on all public pages; it replaces the hamburger menu (shared navigation change).
-- Standards recorded in `WEBSITE_DESIGN_SYSTEM.md` section 8b and `UX_NAVIGATION_DOCTRINE.md` section 2a.
-- Owner to confirm the wording on the 11 activity pages. Not tested on real phones, Safari or Firefox.
+## Gallery to the approved mockup: live
+Merged to `main` on 24 December 2026 with the owner's approval.
+
+## Services page redesign: on branch `claude/services-redesign`, awaiting owner approval
+- `/services` now uses the same icon tabs and five-card row as the Gallery (shared `CategoryRail`). Search kept. Ten services show a photograph; seven show their category icon until photographs arrive.
+- Service pages have a breadcrumb back to their category on `/services`.
+- Division pages (`/services/[division]`) are unchanged and reached from the link under a selected category and from the footer.
 
 ## Phase 2 detail
 Branch `claude/phase-2-admin-core`. Scope approved by the owner: one database, email and password sign-in, two roles (Administrator, Staff), enquiries inbox, customers, service management, website content.

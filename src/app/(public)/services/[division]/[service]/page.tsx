@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BackIcon, CheckIcon, ForwardIcon } from "@/components/icons";
+import { CheckIcon, ForwardIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeading } from "@/components/ui/page-heading";
@@ -56,15 +56,25 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
     <Container className="py-8">
-      <Link
-        href={`/services/${division.slug}`}
-        className="inline-flex min-h-11 items-center gap-1 font-bold hover:text-primary"
-      >
-        <BackIcon size={20} aria-hidden />
-        {division.label}
-      </Link>
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-x-1 font-bold">
+          <li>
+            <Link href="/services" className="inline-flex min-h-11 items-center hover:text-primary">Services</Link>
+          </li>
+          <li className="flex items-center gap-1">
+            <ForwardIcon size={18} aria-hidden className="text-text-muted" />
+            <Link href={`/services?category=${division.slug}&item=${service.slug}`} className="inline-flex min-h-11 items-center hover:text-primary">
+              {division.label}
+            </Link>
+          </li>
+          <li className="flex items-center gap-1 text-text-muted" aria-current="page">
+            <ForwardIcon size={18} aria-hidden />
+            {service.title}
+          </li>
+        </ol>
+      </nav>
 
-      <div className="mt-4">
+      <div className="mt-2">
         <PageHeading title={service.title} lead={service.summary} />
       </div>
 
